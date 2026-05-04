@@ -196,27 +196,44 @@ export default function Home() {
             </div>
           </FadeIn>
           <div className="relative space-y-3">
-            <div className="pointer-events-none absolute left-[22px] top-4 bottom-4 w-0.5 bg-cyan-300/50" />
-            {timeline.map((item, index) => (
-              <FadeIn
-                key={item.title}
-                delay={index * 0.05}
-                className="relative grid gap-2 rounded-xl border border-white/5 bg-neutral-900/70 p-4 md:grid-cols-[185px_1fr] md:items-start"
-              >
-                <div className="flex items-center gap-2 text-sm text-neutral-400 md:justify-start">
-                  <span className="relative flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-cyan-400/80 ring-4 ring-neutral-900/70">
-                    <span className="h-1.5 w-1.5 rounded-full bg-neutral-950" />
-                  </span>
-                  <span className="whitespace-nowrap pl-1">{item.period}</span>
-                </div>
-                <div className="md:pl-2">
-                  <p className="text-base font-semibold text-neutral-50">
-                    {item.title}
-                  </p>
-                  <p className="text-sm text-neutral-300">{item.detail}</p>
-                </div>
-              </FadeIn>
-            ))}
+            {timeline.map((item, index) => {
+              const isFirst = index === 0;
+              const isLast = index === timeline.length - 1;
+              return (
+                <FadeIn
+                  key={item.title}
+                  delay={index * 0.05}
+                  className="relative grid gap-2 rounded-xl border border-white/5 bg-neutral-900/70 p-4 md:grid-cols-[185px_1fr] md:items-start"
+                >
+                  {!isLast && (
+                    <span
+                      aria-hidden
+                      className={`pointer-events-none absolute left-[22px] -bottom-3 w-0.5 bg-cyan-300/50 ${
+                        isFirst ? "top-[26px]" : "top-0"
+                      }`}
+                    />
+                  )}
+                  {isLast && (
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute left-[22px] top-0 h-[26px] w-0.5 bg-cyan-300/50"
+                    />
+                  )}
+                  <div className="flex items-center gap-2 text-sm text-neutral-400 md:justify-start">
+                    <span className="relative flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-cyan-400/80 ring-4 ring-neutral-900/70">
+                      <span className="h-1.5 w-1.5 rounded-full bg-neutral-950" />
+                    </span>
+                    <span className="whitespace-nowrap pl-1">{item.period}</span>
+                  </div>
+                  <div className="md:pl-2">
+                    <p className="text-base font-semibold text-neutral-50">
+                      {item.title}
+                    </p>
+                    <p className="text-sm text-neutral-300">{item.detail}</p>
+                  </div>
+                </FadeIn>
+              );
+            })}
           </div>
         </section>
 
