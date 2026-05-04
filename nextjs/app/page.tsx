@@ -1,61 +1,32 @@
 import Image from "next/image";
-import Link from "next/link";
 import { FadeIn } from "./components/FadeIn";
 
-type BlogPost = {
-  id: string;
-  title: string;
-  content: string;
-  createdAt: string;
-  updatedAt: string;
-  publishedAt: string;
-  revisedAt: string;
-};
-
-async function getBlogPosts(): Promise<BlogPost[] | null> {
-  const serviceDomain = process.env.MICROCMS_SERVICE_DOMAIN;
-  const apiKey = process.env.MICROCMS_API_KEY;
-  const endpoint = process.env.MICROCMS_ENDPOINT || "blog";
-
-  if (!serviceDomain || !apiKey) return null;
-
-  const url = `https://${serviceDomain}.microcms.io/api/v1/${endpoint}?limit=5`;
-  try {
-    const res = await fetch(url, {
-      headers: { "X-MICROCMS-API-KEY": apiKey },
-      next: { revalidate: 1800 },
-    });
-    if (!res.ok) {
-      console.error("microCMS fetch failed", res.status, res.statusText);
-      return null;
-    }
-    const data = await res.json();
-    return Array.isArray(data?.contents) ? data.contents : null;
-  } catch (error) {
-    console.error("microCMS fetch error", error);
-    return null;
-  }
-}
-
-const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  }).format(new Date(iso));
-
-export default async function Home() {
-  const blogPosts = await getBlogPosts();
+export default function Home() {
   const timeline = [
+    {
+      period: "Apr 2026 – Present",
+      title: "Researcher · Matsuo-Iwasawa Lab, The University of Tokyo",
+      detail: "Remote / Tokyo — LLMATCH project. Research on large language models and applied AI.",
+    },
+    {
+      period: "Dec 2025 – Present",
+      title: "Product Manager / Student Intern · Nauh, Inc.",
+      detail: "Hybrid / Tokyo — Building AI-powered SaaS with Retrieval-Augmented Generation on AWS.",
+    },
     {
       period: "Sep 2025 – Present",
       title: "Student Internship · VirtualTech Japan",
-      detail: "Hybrid / Tokyo — Docker, Kubernetes. Learning containerized delivery with Next.js.",
+      detail: "Hybrid / Tokyo — Docker, Kubernetes. Containerized delivery with Next.js.",
     },
     {
-      period: "Oct 2024 – Present",
+      period: "Feb 2026 – Mar 2026",
+      title: "Student Intern · CyberAgent, Inc.",
+      detail: "Hybrid / Tokyo — Go College 2026. Backend development with Go.",
+    },
+    {
+      period: "Oct 2024 – Jan 2026",
       title: "Student Internship · Comsquare",
-      detail: "Hybrid / Tokyo — Python, IaC, automation.",
+      detail: "Hybrid / Tokyo — Led infrastructure design, implementation, and operations on AWS with IaC.",
     },
     {
       period: "Jan 2025 – Jul 2025",
@@ -84,15 +55,39 @@ export default async function Home() {
     {
       period: "Apr 2022 – Mar 2026",
       title: "Bachelor of Technology, Computer Science — Aoyama Gakuin University",
-      detail: "GPA 3.6/4.0. Swim Team (AGUST), CG Lab(Aoyama Graphics Group).",
+      detail: "GPA 3.63/4.00. Swim Team (AGUST), CG Lab (Aoyama Graphics Group).",
       iconPath: "/agu-logo.png",
+    },
+  ];
+
+  const honors = [
+    {
+      title: "情報テクノロジー学科 卒業研究発表優秀賞",
+      issuer: "学校法人 青山学院 青山学院大学 理工学部 情報テクノロジー学科",
+      issued: "Mar 2026",
+      detail: "Awarded for outstanding bachelor's thesis presentation in the Department of Information Technology.",
+    },
+    {
+      title: "理工学研究科 特別給付奨学金",
+      issuer: "学校法人 青山学院 青山学院大学大学院 理工学研究科",
+      issued: "Apr 2025",
+      detail: "Full tuition exemption granted to top-performing students based on academic excellence.",
     },
   ];
 
   const certifications = [
     {
+      title: "Agentic AI with LangChain and LangGraph",
+      issuer: "IBM",
+      tag: "IBM",
+      issued: "Issued Apr 2026",
+      credential: "Credential ID GI334PNT45GE",
+      link: "https://www.coursera.org/account/accomplishments/verify/GI334PNT45GE",
+    },
+    {
       title: "AWS Certified Cloud Practitioner",
       issuer: "Amazon Web Services",
+      tag: "AWS",
       issued: "Issued Mar 2025 · Expires Mar 2028",
       credential: "Credential ID 4392ae80de6f418a81d5def9fec60df9",
       link: "https://cp.certmetrics.com/amazon/en/public/verify/credential/4392ae80de6f418a81d5def9fec60df9",
@@ -101,62 +96,17 @@ export default async function Home() {
 
   const skills = [
     {
+      label: "AI / LLM",
+      items: ["LangChain", "LangGraph", "RAG", "Agentic AI"],
+    },
+    {
       label: "Application Development",
-      items: ["Next.js", "TypeScript", "Python"],
+      items: ["Next.js", "TypeScript", "Python", "Go"],
     },
     {
       label: "Cloud & Infrastructure",
-      items: ["AWS", "Terraform", "Docker", "Kubernetes"],
+      items: ["AWS", "Terraform", "Docker", "Kubernetes", "CI/CD"],
     },
-    {
-      label: "Other Skills",
-      items: ["CI/CD", "Google Apps Script", "Rendering", "Optimization"],
-    },
-  ];
-
-  const projects = [
-    {
-      title: "ABS Equipment Management System",
-      description: "As Project Manager, I developed the equipment management system for the Broadcasting Club at Aoyama Gakuin University.",
-      links: [
-        { label: "Code", href: "https://github.com/daichi0812/abs-ems" }
-      ],
-    },
-    {
-      title: "ROLEE Official Site",
-      description: "I developed the official website for ROLEE Inc. I utilized Three.js and Framer Motion to create a modern appearance.",
-      links: [
-        { label: "Link", href: "https://www.rolee.co.jp/" }
-      ],
-    },
-    {
-      title: "LingoAI",
-      description: "I created an application that enables multilingual conversations with AI by combining an LLM API with a text-to-speech synthesis API.",
-      links: [
-        { label: "Link", href: "https://gogo-lingoai.vercel.app/" }
-      ],
-    },
-    {
-      title: "Mail Generator",
-      description: "I created an application that can generate formal email content from casual text.",
-      links: [
-        { label: "Link", href: "https://mail-generator.logicode.tech/" },
-        { label: "Code", href: "https://github.com/Go-Morishita/mail-master" },
-      ],
-    },
-    {
-      title: "Helplee",
-      description: "I have developed an application that generates and saves CSS with intuitive operation. I won the corporate award at the Supporters Hackathon with this application.",
-      links: [
-        { label: "Link", href: "https://helplee2.vercel.app/" },
-        { label: "Code", href: "https://github.com/balckowl/helplee2" },
-      ],
-    },
-  ];
-  const cloudLogos = [
-    { label: "AWS", src: "/aws.svg", bg: "bg-white/90" },
-    { label: "GCP", src: "/google-cloud.svg", bg: "bg-white/90" },
-    { label: "Azure", src: "/microsoft-azure.svg", bg: "bg-white/90" },
   ];
 
   const links = [
@@ -168,8 +118,12 @@ export default async function Home() {
   const defaultLinkIcon = "/file.svg";
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-neutral-950/70 text-neutral-50">
-      <div className="pointer-events-none fixed inset-0 z-0 animated-gradient" />
+    <main className="relative min-h-screen overflow-hidden bg-neutral-950 text-neutral-50">
+      <div className="beach-scene pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
+        <div className="wave-layer" />
+        <div className="shore" />
+      </div>
+      <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-neutral-950/65 via-neutral-950/45 to-neutral-950/70" />
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col gap-10 px-6 pb-16 pt-12 md:gap-12 md:pb-24 md:pt-16">
         <FadeIn>
           <header className="flex items-center justify-between gap-4">
@@ -186,7 +140,7 @@ export default async function Home() {
               </div>
               <div>
                 <p className="text-sm font-semibold text-neutral-50">Go Morishita</p>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-500">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300">
                   full-stack engineer
                 </p>
               </div>
@@ -195,7 +149,7 @@ export default async function Home() {
               href="mailto:go.morishita.dev@gmail.com"
               className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 px-4 py-2 text-sm font-medium text-cyan-200 transition hover:-translate-y-0.5 hover:border-cyan-200"
             >
-              Email
+              Contact
               <span aria-hidden className="text-lg leading-none">↗</span>
             </a>
           </header>
@@ -211,43 +165,9 @@ export default async function Home() {
               <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
                 Hello!! こんにちは!<br />I&apos;m Go Morishita.
               </h1>
-              <p className="max-w-2xl text-lg text-neutral-300 italic">
-                “恩は石に刻め, 恨みは水に流せ”
-              </p>
               <p className="max-w-2xl text-lg text-neutral-300">
-                I believe the cloud is a form of “technological democratization” that empowers anyone to take on new challenges.<br />With low costs, easy scalability, and fast development, the cloud accelerates ideas and enables more people to experiment and grow freely.
+                I&apos;m a full-stack engineer with cloud (infrastructure) at the core, specialized in building AI-powered SaaS products.<br />By combining LLMs with cloud-native architectures on AWS, I design and ship scalable services end-to-end — focusing on RAG, agentic workflows, and platforms that let small teams move fast.<br />Looking ahead, I aspire to work globally and build products that make an impact across borders.
               </p>
-            </div>
-            <div className="flex items-center gap-3">
-              {cloudLogos.map((cloud) => (
-                <div
-                  key={cloud.label}
-                  className={`flex h-10 w-14 items-center justify-center rounded-lg border border-white/10 px-2 py-1 ${cloud.bg ?? "bg-neutral-900/70"}`}
-                >
-                  <Image
-                    src={cloud.src}
-                    alt={`${cloud.label} logo`}
-                    width={48}
-                    height={24}
-                    className="h-6 w-auto object-contain"
-                  />
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/blog"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-cyan-400 px-5 py-3 text-sm font-semibold text-neutral-900 transition hover:-translate-y-0.5"
-              >
-                Blog
-                <span aria-hidden>→</span>
-              </Link>
-              <a
-                href="#timeline"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 px-4 py-3 text-sm font-semibold text-neutral-100 transition hover:-translate-y-0.5"
-              >
-                View Experience
-              </a>
             </div>
           </FadeIn>
           <FadeIn delay={0.08} className="flex justify-center">
@@ -266,39 +186,28 @@ export default async function Home() {
           </FadeIn>
         </section>
 
-        <section id="about">
-          <FadeIn className="space-y-4 rounded-2xl border border-white/10 bg-neutral-900/70 p-6">
-            <p className="text-[12px] uppercase tracking-[0.2em] text-neutral-500">
-              About
-            </p>
-            <p className="text-neutral-200">
-              Driven by my passion for creating value through technology, I have built full-stack experience across frontend development, backend systems, infrastructure, and cloud-native architectures. Alongside this engineering work, I am conducting computer graphics research at Aoyama Gakuin University, aiming to publish at SIGGRAPH with a focus on particle distributions, rendering methods, and numerical optimization. I am also deeply interested in machine learning and cloud computing, and I enjoy integrating these domains to design practical, scalable systems. Ultimately, I hope to enrich the world through cloud technology by empowering people and organizations to build and operate better systems with greater efficiency and impact.
-            </p>
-          </FadeIn>
-        </section>
-
         <section id="timeline" className="space-y-4">
           <FadeIn>
             <div>
-              <p className="text-[12px] uppercase tracking-[0.2em] text-neutral-500">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
                 Timeline
               </p>
               <h2 className="text-2xl font-semibold text-neutral-50">Experience</h2>
             </div>
           </FadeIn>
-          <div className="relative space-y-6">
-            <div className="pointer-events-none absolute left-[22px] top-4 bottom-4 w-px bg-white/10" />
+          <div className="relative space-y-3">
+            <div className="pointer-events-none absolute left-[22px] top-4 bottom-4 w-0.5 bg-cyan-300/50" />
             {timeline.map((item, index) => (
               <FadeIn
                 key={item.title}
                 delay={index * 0.05}
-                className="relative grid gap-2 rounded-xl border border-white/5 bg-neutral-900/70 p-4 md:grid-cols-[150px_1fr] md:items-start"
+                className="relative grid gap-2 rounded-xl border border-white/5 bg-neutral-900/70 p-4 md:grid-cols-[185px_1fr] md:items-start"
               >
                 <div className="flex items-center gap-2 text-sm text-neutral-400 md:justify-start">
-                  <span className="relative flex h-3 w-3 items-center justify-center rounded-full bg-cyan-400/80 ring-4 ring-neutral-900/70">
+                  <span className="relative flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-cyan-400/80 ring-4 ring-neutral-900/70">
                     <span className="h-1.5 w-1.5 rounded-full bg-neutral-950" />
                   </span>
-                  <span className="pl-1">{item.period}</span>
+                  <span className="whitespace-nowrap pl-1">{item.period}</span>
                 </div>
                 <div className="md:pl-2">
                   <p className="text-base font-semibold text-neutral-50">
@@ -314,7 +223,7 @@ export default async function Home() {
         <section id="education" className="space-y-4">
           <FadeIn>
             <div>
-              <p className="text-[12px] uppercase tracking-[0.2em] text-neutral-500">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
                 Education
               </p>
               <h2 className="text-2xl font-semibold text-neutral-50">Schools</h2>
@@ -359,7 +268,7 @@ export default async function Home() {
         <section id="certifications" className="space-y-4">
           <FadeIn>
             <div>
-              <p className="text-[12px] uppercase tracking-[0.2em] text-neutral-500">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
                 Certifications
               </p>
               <h2 className="text-2xl font-semibold text-neutral-50">Credentials</h2>
@@ -377,7 +286,7 @@ export default async function Home() {
                   <div className="flex items-center justify-between text-sm text-neutral-400">
                     <span>{cert.issuer}</span>
                     <span className="text-[12px] uppercase tracking-[0.16em] text-cyan-200">
-                      AWS
+                      {cert.tag}
                     </span>
                   </div>
                   <p className="text-base font-semibold text-neutral-50">
@@ -391,10 +300,41 @@ export default async function Home() {
           </div>
         </section>
 
+        <section id="honors" className="space-y-4">
+          <FadeIn>
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                Honors &amp; Awards
+              </p>
+              <h2 className="text-2xl font-semibold text-neutral-50">Recognition</h2>
+            </div>
+          </FadeIn>
+          <div className="space-y-3">
+            {honors.map((honor, index) => (
+              <FadeIn
+                key={honor.title}
+                delay={index * 0.05}
+                className="rounded-xl border border-white/10 bg-neutral-900/70 px-4 py-3"
+              >
+                <div className="flex items-center justify-between text-sm text-neutral-400">
+                  <span>{honor.issuer}</span>
+                  <span className="text-[12px] uppercase tracking-[0.16em] text-cyan-200">
+                    {honor.issued}
+                  </span>
+                </div>
+                <p className="mt-1 text-base font-semibold text-neutral-50">
+                  {honor.title}
+                </p>
+                <p className="text-sm text-neutral-300">{honor.detail}</p>
+              </FadeIn>
+            ))}
+          </div>
+        </section>
+
         <section id="skills" className="space-y-4">
           <FadeIn>
             <div>
-              <p className="text-[12px] uppercase tracking-[0.2em] text-neutral-500">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
                 Skills
               </p>
               <h2 className="text-2xl font-semibold text-neutral-50">What I use</h2>
@@ -425,100 +365,10 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="projects" className="space-y-4">
-          <FadeIn>
-            <div>
-              <p className="text-[12px] uppercase tracking-[0.2em] text-neutral-500">
-                Projects
-              </p>
-              <h2 className="text-2xl font-semibold text-neutral-50">Works</h2>
-            </div>
-          </FadeIn>
-          {projects && projects.length > 0 ? (
-            <div className="grid gap-4 md:grid-cols-2">
-              {projects.map((project, index) => (
-                <FadeIn
-                  key={project.title}
-                  delay={index * 0.05}
-                  className="flex h-full flex-col rounded-2xl border border-white/10 bg-neutral-900/70 p-4"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="text-lg font-semibold text-neutral-50">
-                        {project.title}
-                      </p>
-                      <p className="mt-1 text-sm text-neutral-300">
-                        {project.description}
-                      </p>
-                    </div>
-                  </div>
-                  {project.links && project.links.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {project.links.map((link) => (
-                        <a
-                          key={link.label}
-                          href={link.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 text-xs font-medium text-neutral-100 transition hover:-translate-y-0.5 hover:border-cyan-300/50"
-                        >
-                          {link.label}
-                          <span aria-hidden>↗</span>
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </FadeIn>
-              ))}
-            </div>
-          ) : (
-            <FadeIn className="rounded-2xl border border-white/10 bg-neutral-900/60 p-4 text-sm text-neutral-400">
-              Projects not available. Add project entries to the list in app/page.tsx.
-            </FadeIn>
-          )}
-        </section>
-
-        <section id="blog" className="space-y-4">
-          <FadeIn>
-            <div>
-              <p className="text-[12px] uppercase tracking-[0.2em] text-neutral-500">
-                Blog
-              </p>
-              <h2 className="text-2xl font-semibold text-neutral-50">Latest notes</h2>
-            </div>
-          </FadeIn>
-          {blogPosts && blogPosts.length > 0 ? (
-            <div className="grid gap-3">
-              {blogPosts.map((post) => (
-                <FadeIn key={post.id} className="w-full">
-                  <Link
-                    href={`/blog/${post.id}`}
-                    className="group block w-full rounded-2xl border border-white/10 bg-neutral-900/70 p-4 transition hover:-translate-y-0.5 hover:border-cyan-300/40"
-                  >
-                    <div className="flex items-center justify-between text-sm text-neutral-400">
-                      <span>{formatDate(post.publishedAt || post.createdAt)}</span>
-                      <span className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-neutral-300 transition group-hover:border-cyan-300/40 group-hover:text-cyan-100">
-                        Read
-                      </span>
-                    </div>
-                    <h3 className="mt-2 text-lg font-semibold text-neutral-50">
-                      {post.title}
-                    </h3>
-                  </Link>
-                </FadeIn>
-              ))}
-            </div>
-          ) : (
-            <FadeIn className="w-full rounded-2xl border border-white/10 bg-neutral-900/60 p-4 text-sm text-neutral-400">
-              Blog feed not available. Set MICROCMS_SERVICE_DOMAIN, MICROCMS_API_KEY, and optional MICROCMS_ENDPOINT.
-            </FadeIn>
-          )}
-        </section>
-
         <section id="links" className="space-y-4">
           <FadeIn>
             <div>
-              <p className="text-[12px] uppercase tracking-[0.2em] text-neutral-500">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
                 Links
               </p>
               <h2 className="text-2xl font-semibold text-neutral-50">Social Media</h2>
