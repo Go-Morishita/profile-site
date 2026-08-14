@@ -2,48 +2,106 @@ import Image from "next/image";
 import { FadeIn } from "./components/FadeIn";
 
 export default function Home() {
+  // すべて同じ形式（役割 / 組織 / 雇用形態 / 期間 / 勤務地 / 一文の概要 / スキル）で統一
   const timeline = [
     {
+      role: "Infrastructure Engineer",
+      org: "Rakuten",
+      type: "Internship",
+      period: "Aug 2026 – Present",
+      location: "Tokyo, Japan",
+      workstyle: "On-site",
+      summary: "Data center architecture and Linux operations for large-scale services.",
+      skills: ["Data Center Architecture", "Linux"],
+      current: true,
+      logo: "/logos/rakuten.png",
+    },
+    {
+      role: "Community Researcher",
+      org: "Matsuo-Iwasawa Lab, The University of Tokyo",
+      type: "Apprenticeship",
       period: "Apr 2026 – Present",
-      title: "Researcher · Matsuo-Iwasawa Lab, The University of Tokyo",
-      detail: "Remote / Tokyo — LLMATCH project. Research on large language models and applied AI.",
+      location: "Tokyo, Japan",
+      workstyle: "Remote",
+      summary: "Tool-use training of local LLM agents for supporting server operations.",
+      skills: ["AI Agents", "AWS"],
+      current: true,
+      logo: "/logos/utokyo.png",
     },
     {
+      role: "Product Manager",
+      org: "Nauh, Inc.",
+      type: "Internship",
       period: "Dec 2025 – Present",
-      title: "Product Manager / Student Intern · Nauh, Inc.",
-      detail: "Hybrid / Tokyo — Building AI-powered SaaS with Retrieval-Augmented Generation on AWS.",
+      location: "Tokyo, Japan",
+      workstyle: "Hybrid",
+      summary: "Building an AI-powered SaaS with Retrieval-Augmented Generation on AWS.",
+      skills: ["RAG", "AWS", "Next.js"],
+      current: true,
+      logo: "/logos/nauh.png",
     },
     {
-      period: "Sep 2025 – Present",
-      title: "Student Internship · VirtualTech Japan",
-      detail: "Hybrid / Tokyo — Docker, Kubernetes. Containerized delivery with Next.js.",
+      role: "Infrastructure Engineer",
+      org: "VirtualTech Japan",
+      type: "Internship",
+      period: "Sep 2025 – Jun 2026",
+      location: "Tokyo, Japan",
+      workstyle: "Hybrid",
+      summary: "Containerized delivery and authoring of Docker learning material with Next.js.",
+      skills: ["Docker", "Kubernetes"],
+      logo: "/logos/virtualtech.png",
     },
     {
+      role: "Backend Engineer",
+      org: "CyberAgent, Inc.",
+      type: "Internship",
       period: "Feb 2026 – Mar 2026",
-      title: "Student Intern · CyberAgent, Inc.",
-      detail: "Hybrid / Tokyo — Go College 2026. Backend development with Go.",
+      location: "Tokyo, Japan",
+      workstyle: "Hybrid",
+      summary: "Go College 2026 — backend development with Go.",
+      skills: ["Go"],
+      logo: "/logos/cyberagent.png",
     },
     {
+      role: "Software Engineer",
+      org: "Comsquare, Inc.",
+      type: "Internship",
       period: "Oct 2024 – Jan 2026",
-      title: "Student Internship · Comsquare",
-      detail: "Hybrid / Tokyo — Led infrastructure design, implementation, and operations on AWS with IaC.",
+      location: "Tokyo, Japan",
+      workstyle: "Hybrid",
+      summary: "Led infrastructure design, implementation, and operations for a renewed core service.",
+      skills: ["AWS", "IaC", "Terraform"],
+      logo: "/logos/comsquare.png",
     },
     {
+      role: "Vice Representative",
+      org: "ROLEE, Inc.",
+      type: "Self-employed",
       period: "Jan 2025 – Jul 2025",
-      title: "Vice Representative · ROLEE (Self-employed)",
-      detail: "Next.js and Google Apps Script; led small delivery squads.",
+      location: "Tokyo, Japan",
+      workstyle: "Remote",
+      summary: "Led small delivery squads for web projects.",
+      skills: ["Next.js", "Google Apps Script"],
+      logo: null,
     },
     {
-      period: "Mar 2024 – Oct 2024",
-      title: "Project Leader · Logicode",
-      detail: "Next.js projects; coordinated team delivery.",
-    },
-    {
+      role: "Software Engineer",
+      org: "Sky Inc.",
+      type: "Internship",
       period: "Aug 2024 – Sep 2024",
-      title: "Student Internship · SKY Inc.",
-      detail: "On-site / Tokyo — Next.js feature delivery.",
+      location: "Tokyo, Japan",
+      workstyle: "On-site",
+      summary: "Feature development for a web application with Next.js.",
+      skills: ["Next.js"],
+      logo: "/logos/sky.png",
     },
   ];
+
+  const typeStyles: Record<string, string> = {
+    Internship: "border-cyan-300/30 text-cyan-200",
+    Apprenticeship: "border-indigo-300/30 text-indigo-200",
+    "Self-employed": "border-emerald-300/30 text-emerald-200",
+  };
 
   const education = [
     {
@@ -105,7 +163,7 @@ export default function Home() {
     },
     {
       label: "Cloud & Infrastructure",
-      items: ["AWS", "Terraform", "Docker", "Kubernetes", "CI/CD"],
+      items: ["AWS", "Terraform", "Docker", "Kubernetes", "CI/CD", "Linux", "Data Center"],
     },
   ];
 
@@ -119,11 +177,13 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-neutral-950 text-neutral-50">
-      <div className="beach-scene pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
-        <div className="wave-layer" />
-        <div className="shore" />
+      <div className="aurora-scene pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+        <div className="grid-overlay" />
       </div>
-      <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-neutral-950/65 via-neutral-950/45 to-neutral-950/70" />
+      <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-neutral-950/30 via-neutral-950/50 to-neutral-950/80" />
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col gap-10 px-6 pb-16 pt-12 md:gap-12 md:pb-24 md:pt-16">
         <FadeIn>
           <header className="flex items-center justify-between gap-4">
@@ -166,7 +226,7 @@ export default function Home() {
                 Hello!! こんにちは!<br />I&apos;m Go Morishita.
               </h1>
               <p className="max-w-2xl text-lg text-neutral-300">
-                I&apos;m a full-stack engineer with cloud (infrastructure) at the core, specialized in building AI-powered SaaS products.<br />By combining LLMs with cloud-native architectures on AWS, I design and ship scalable services end-to-end — focusing on RAG, agentic workflows, and platforms that let small teams move fast.<br />Looking ahead, I aspire to work globally and build products that make an impact across borders.
+                I&apos;m a full-stack engineer with cloud (infrastructure) at the core, specialized in building AI-powered SaaS products.<br />By combining LLMs with cloud-native architectures on AWS, I design and ship scalable services end-to-end — focusing on RAG, agentic workflows, and platforms that let small teams move fast.<br />Currently at Rakuten as an infrastructure engineer intern, working on data center architecture and Linux.<br />Looking ahead, I aspire to work globally and build products that make an impact across borders.
               </p>
             </div>
           </FadeIn>
@@ -195,46 +255,81 @@ export default function Home() {
               <h2 className="text-2xl font-semibold text-neutral-50">Experience</h2>
             </div>
           </FadeIn>
-          <div className="relative space-y-3">
+          <ol className="relative space-y-3">
             {timeline.map((item, index) => {
-              const isFirst = index === 0;
               const isLast = index === timeline.length - 1;
               return (
-                <FadeIn
-                  key={item.title}
-                  delay={index * 0.05}
-                  className="relative grid gap-2 rounded-xl border border-white/5 bg-neutral-900/70 p-4 md:grid-cols-[185px_1fr] md:items-start"
-                >
+                <li key={`${item.org}-${item.role}`} className="group relative">
+                  {/* カード間をつなぐ短いレール。アニメーションしない li 側に置く（表示崩れ防止） */}
                   {!isLast && (
                     <span
                       aria-hidden
-                      className={`pointer-events-none absolute left-[22px] -bottom-3 w-0.5 bg-cyan-300/50 ${
-                        isFirst ? "top-[26px]" : "top-0"
-                      }`}
+                      className="pointer-events-none absolute left-[38px] -bottom-3 h-3 w-px bg-white/15 md:left-[44px]"
                     />
                   )}
-                  {isLast && (
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute left-[22px] top-0 h-[26px] w-0.5 bg-cyan-300/50"
-                    />
-                  )}
-                  <div className="flex items-center gap-2 text-sm text-neutral-400 md:justify-start">
-                    <span className="relative flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-cyan-400/80 ring-4 ring-neutral-900/70">
-                      <span className="h-1.5 w-1.5 rounded-full bg-neutral-950" />
-                    </span>
-                    <span className="whitespace-nowrap pl-1">{item.period}</span>
-                  </div>
-                  <div className="md:pl-2">
-                    <p className="text-base font-semibold text-neutral-50">
-                      {item.title}
-                    </p>
-                    <p className="text-sm text-neutral-300">{item.detail}</p>
-                  </div>
-                </FadeIn>
+                  <FadeIn
+                    delay={Math.min(index, 4) * 0.05}
+                    className="flex gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 backdrop-blur-sm transition hover:border-cyan-300/25 hover:bg-white/[0.06] md:gap-4 md:p-5"
+                  >
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.3)] transition group-hover:border-cyan-300/40 md:h-12 md:w-12">
+                      {item.logo ? (
+                        <Image
+                          src={item.logo}
+                          alt={`${item.org} logo`}
+                          width={48}
+                          height={48}
+                          className="h-full w-full object-contain p-1.5"
+                        />
+                      ) : (
+                        <span className="text-xl font-black tracking-tight text-neutral-900">
+                          {item.org.charAt(0)}
+                        </span>
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h3 className="text-[15px] font-semibold tracking-tight text-neutral-50 md:text-base">
+                          {item.role}
+                        </h3>
+                        <p className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] tabular-nums text-neutral-500">
+                          {item.current && (
+                            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,0.15)]" />
+                          )}
+                          {item.period}
+                        </p>
+                      </div>
+                      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-neutral-400">
+                        <span className="text-neutral-200">{item.org}</span>
+                        <span
+                          className={`rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em] ${
+                            typeStyles[item.type] ?? "border-white/15 text-neutral-300"
+                          }`}
+                        >
+                          {item.type}
+                        </span>
+                        <span className="text-[13px] text-neutral-400">
+                          {item.location} · {item.workstyle}
+                        </span>
+                      </div>
+                      <p className="mt-2.5 text-sm leading-relaxed text-neutral-300">
+                        {item.summary}
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {item.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="rounded-md bg-white/[0.06] px-2 py-1 text-[11px] text-neutral-300"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </FadeIn>
+                </li>
               );
             })}
-          </div>
+          </ol>
         </section>
 
         <section id="education" className="space-y-4">

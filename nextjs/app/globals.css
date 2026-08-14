@@ -5,132 +5,110 @@
 }
 
 body {
-  background-color: #050505;
+  background-color: #070a12;
 }
 
-.beach-scene {
-  background: linear-gradient(
-    to bottom,
-    #1e3a5f 0%,
-    #2a5a82 18%,
-    #2f7ea0 32%,
-    #3aa3b8 42%,
-    #6dccc6 50%,
-    #c9b785 56%,
-    #b89c64 100%
-  );
+/* ---------------------------------------------
+   Modern aurora background
+   （ベースのグラデーション + ゆっくり漂う光の玉 + 微細なグリッド）
+--------------------------------------------- */
+.aurora-scene {
+  background:
+    radial-gradient(120% 80% at 50% -10%, #16233f 0%, rgba(7, 10, 18, 0) 60%),
+    linear-gradient(180deg, #0b1120 0%, #070a12 55%, #05070d 100%);
 }
 
-.beach-scene::before,
-.beach-scene::after,
-.beach-scene .wave-layer {
-  content: "";
+.aurora-scene .orb {
   position: absolute;
-  left: -50%;
-  right: -50%;
-  width: 200%;
-  height: 14%;
-  background-repeat: repeat-x;
-  background-position: 0 100%;
-  background-size: 50% 100%;
-  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(100px);
+  opacity: 0.42;
+  will-change: transform;
 }
 
-.beach-scene::before {
-  bottom: 50%;
-  background-image: radial-gradient(
-    ellipse 50% 90% at 50% 100%,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.25) 35%,
-    rgba(255, 255, 255, 0) 70%
-  );
-  filter: blur(2px);
-  animation: wave-roll 9s ease-in-out infinite;
-  opacity: 0.9;
-}
-
-.beach-scene::after {
-  bottom: 47%;
-  height: 10%;
-  background-image: radial-gradient(
-    ellipse 60% 80% at 50% 100%,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(255, 255, 255, 0.4) 30%,
-    rgba(255, 255, 255, 0) 65%
-  );
-  filter: blur(1px);
-  animation: wave-roll 6s ease-in-out infinite reverse;
-  opacity: 0.9;
-}
-
-.beach-scene .wave-layer {
-  bottom: 48%;
-  height: 5%;
-  background-image: radial-gradient(
-    ellipse 70% 100% at 50% 100%,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(255, 255, 255, 0.55) 25%,
-    rgba(255, 255, 255, 0) 60%
-  );
-  animation: foam-pulse 4s ease-in-out infinite;
-  opacity: 0.9;
-}
-
-.beach-scene .shore {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 50%;
-  background: linear-gradient(
-    to bottom,
-    rgba(201, 183, 133, 0) 0%,
-    rgba(201, 183, 133, 0.6) 6%,
-    #c9b785 14%,
-    #b89c64 60%,
-    #8b6f3e 100%
-  );
-}
-
-.beach-scene .shore::after {
+/* 四隅を落として中央のコンテンツを引き立てるビネット */
+.aurora-scene::after {
   content: "";
   position: absolute;
   inset: 0;
+  background: radial-gradient(
+    115% 75% at 50% 40%,
+    rgba(5, 7, 13, 0) 45%,
+    rgba(5, 7, 13, 0.55) 100%
+  );
+}
+
+.aurora-scene .orb-1 {
+  top: -14vmax;
+  left: -10vmax;
+  width: 52vmax;
+  height: 52vmax;
+  background: radial-gradient(circle at 35% 35%, #22d3ee 0%, rgba(34, 211, 238, 0) 70%);
+  animation: orb-drift-a 26s ease-in-out infinite;
+}
+
+.aurora-scene .orb-2 {
+  top: 18vmax;
+  right: -16vmax;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(circle at 60% 40%, #6366f1 0%, rgba(99, 102, 241, 0) 70%);
+  animation: orb-drift-b 32s ease-in-out infinite;
+}
+
+.aurora-scene .orb-3 {
+  bottom: -20vmax;
+  left: 20%;
+  width: 48vmax;
+  height: 48vmax;
+  background: radial-gradient(circle at 50% 50%, #2dd4bf 0%, rgba(45, 212, 191, 0) 70%);
+  animation: orb-drift-c 38s ease-in-out infinite;
+  opacity: 0.3;
+}
+
+.aurora-scene .grid-overlay {
+  position: absolute;
+  inset: 0;
   background-image:
-    radial-gradient(circle at 12% 60%, rgba(0, 0, 0, 0.08) 0 1px, transparent 2px),
-    radial-gradient(circle at 38% 75%, rgba(0, 0, 0, 0.07) 0 1px, transparent 2px),
-    radial-gradient(circle at 62% 50%, rgba(0, 0, 0, 0.08) 0 1px, transparent 2px),
-    radial-gradient(circle at 84% 70%, rgba(0, 0, 0, 0.07) 0 1px, transparent 2px);
-  background-size: 6% 8%;
-  opacity: 0.55;
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 0%, transparent 75%);
 }
 
-@keyframes wave-roll {
-  0% {
-    transform: translateX(-6%) translateY(2%);
-  }
-  50% {
-    transform: translateX(6%) translateY(-3%);
-  }
-  100% {
-    transform: translateX(-6%) translateY(2%);
-  }
-}
-
-@keyframes foam-pulse {
+@keyframes orb-drift-a {
   0%,
   100% {
-    transform: translateY(8%) scaleY(0.85);
-    opacity: 0.6;
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translateY(-4%) scaleY(1.1);
-    opacity: 1;
+    transform: translate3d(6vmax, 4vmax, 0) scale(1.12);
+  }
+}
+
+@keyframes orb-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-7vmax, 5vmax, 0) scale(0.92);
+  }
+}
+
+@keyframes orb-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vmax, -6vmax, 0) scale(1.1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .beach-scene::before,
-  .beach-scene::after,
-  .beach-scene .wave-layer {
+  .aurora-scene .orb {
     animation: none;
   }
 }

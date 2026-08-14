@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Go Morishita",
   description:
-    "Frontend engineer crafting calm, fast web experiences with Next.js and TypeScript.",
+    "Full-stack engineer with cloud and infrastructure at the core. Building AI-powered SaaS on AWS, and working on data center architecture and Linux at Rakuten.",
 };
 
 export default function RootLayout({
