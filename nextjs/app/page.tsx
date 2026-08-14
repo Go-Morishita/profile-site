@@ -230,7 +230,7 @@ export default function Home() {
               </p>
             </div>
           </FadeIn>
-          <FadeIn delay={0.08} className="flex justify-center">
+          <FadeIn className="flex justify-center">
             <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/60 p-2">
               <div className="aspect-[4/5] overflow-hidden rounded-xl bg-neutral-800">
                 <Image
@@ -268,10 +268,9 @@ export default function Home() {
                     />
                   )}
                   <FadeIn
-                    delay={Math.min(index, 4) * 0.05}
-                    className="flex gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 backdrop-blur-sm transition hover:border-cyan-300/25 hover:bg-white/[0.06] md:gap-4 md:p-5"
+                    className="flex gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-4 transition-colors duration-200 hover:border-cyan-300/25 hover:bg-white/[0.07] md:gap-4 md:p-5"
                   >
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.3)] transition group-hover:border-cyan-300/40 md:h-12 md:w-12">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.3)] transition-colors duration-200 group-hover:border-cyan-300/40 md:h-12 md:w-12">
                       {item.logo ? (
                         <Image
                           src={item.logo}
@@ -342,10 +341,9 @@ export default function Home() {
             </div>
           </FadeIn>
           <div className="space-y-4">
-            {education.map((item, index) => (
+            {education.map((item) => (
               <FadeIn
                 key={item.title}
-                delay={index * 0.05}
                 className="rounded-xl border border-white/10 bg-neutral-900/70 p-4"
               >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-neutral-400">
@@ -422,10 +420,9 @@ export default function Home() {
             </div>
           </FadeIn>
           <div className="space-y-3">
-            {honors.map((honor, index) => (
+            {honors.map((honor) => (
               <FadeIn
                 key={honor.title}
-                delay={index * 0.05}
                 className="rounded-xl border border-white/10 bg-neutral-900/70 px-4 py-3"
               >
                 <div className="flex items-center justify-between text-sm text-neutral-400">
@@ -453,10 +450,9 @@ export default function Home() {
             </div>
           </FadeIn>
           <div className="grid gap-4 md:grid-cols-3">
-            {skills.map((group, index) => (
+            {skills.map((group) => (
               <FadeIn
                 key={group.label}
-                delay={index * 0.05}
                 className="rounded-xl border border-white/10 bg-neutral-900/70 p-4"
               >
                 <p className="text-sm font-semibold text-neutral-100">

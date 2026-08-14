@@ -15,7 +15,7 @@ export function FadeIn({
   delay = 0,
   className,
   viewportOnce = true,
-  viewportAmount = 0.25,
+  viewportAmount = 0,
   ...rest
 }: FadeInProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -24,10 +24,17 @@ export function FadeIn({
     <motion.div
       {...rest}
       className={className}
-      initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
+      // 動かすのは合成のみで完結する opacity / transform だけ（will-change は framer-motion が管理）
+      initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: viewportOnce, amount: viewportAmount }}
-      transition={{ duration: 0.3, ease: "easeOut", delay: shouldReduceMotion ? 0 : delay }}
+      // 画面に入る少し手前で開始する。見えている最中に動き出すと「カクッ」と感じるため
+      viewport={{ once: viewportOnce, amount: viewportAmount, margin: "0px 0px 15% 0px" }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.55,
+        // easeOutQuint 相当。終盤がなめらかに減速し、止まる瞬間の「カクッ」が出にくい
+        ease: [0.22, 1, 0.36, 1],
+        delay: shouldReduceMotion ? 0 : delay,
+      }}
     >
       {children}
     </motion.div>

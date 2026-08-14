@@ -13,6 +13,7 @@ body {
    （ベースのグラデーション + ゆっくり漂う光の玉 + 微細なグリッド）
 --------------------------------------------- */
 .aurora-scene {
+  contain: paint;
   background:
     radial-gradient(120% 80% at 50% -10%, #16233f 0%, rgba(7, 10, 18, 0) 60%),
     linear-gradient(180deg, #0b1120 0%, #070a12 55%, #05070d 100%);
@@ -21,9 +22,12 @@ body {
 .aurora-scene .orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(100px);
+  filter: blur(70px);
   opacity: 0.42;
+  /* 合成レイヤーに固定してスクロール中の再描画を避ける */
+  transform: translateZ(0);
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 /* 四隅を落として中央のコンテンツを引き立てるビネット */
