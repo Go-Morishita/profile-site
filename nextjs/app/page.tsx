@@ -82,7 +82,7 @@ export default function Home() {
       workstyle: "Remote",
       summary: "Led small delivery squads for web projects.",
       skills: ["Next.js", "Google Apps Script"],
-      logo: null,
+      logo: "/logos/rolee.png",
     },
     {
       role: "Software Engineer",
