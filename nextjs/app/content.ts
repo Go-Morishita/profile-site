@@ -8,26 +8,26 @@ const INTERN = { ja: "インターン", en: "Internship" };
 
 const experience: { role: string; org: T; type: T; from: YM; to?: YM; summary: T; skills: string[] }[] = [
   {
-    role: "Infrastructure Engineer", org: { ja: "楽天グループ株式会社", en: "Rakuten Group, Inc." }, type: INTERN, from: [2026, 8],
-    summary: { ja: "大規模サービスを支えるデータセンターのアーキテクチャ設計と Linux 運用。", en: "Data center architecture and Linux operations for large-scale services." },
-    skills: ["Data Center Architecture", "Linux"],
-  },
-  {
-    role: "Community Researcher", org: { ja: "東京大学 松尾・岩澤研究室", en: "Matsuo-Iwasawa Lab, The University of Tokyo" },
-    type: { ja: "アプレンティスシップ", en: "Apprenticeship" }, from: [2026, 4],
-    summary: { ja: "サーバー運用を支援するローカル LLM エージェントの Tool-use 学習。", en: "Tool-use training of local LLM agents for supporting server operations." },
-    skills: ["AI Agents", "AWS"],
-  },
-  {
     role: "Product Manager", org: "Nauh, Inc.", type: INTERN, from: [2025, 12],
     summary: { ja: "AWS 上で RAG を活用した AI SaaS の開発。", en: "Building an AI-powered SaaS with Retrieval-Augmented Generation on AWS." },
     skills: ["RAG", "AWS", "Next.js"],
+  },
+  {
+    role: "Community Researcher", org: { ja: "東京大学 松尾・岩澤研究室", en: "Matsuo-Iwasawa Lab, The University of Tokyo" },
+    type: { ja: "アプレンティスシップ", en: "Apprenticeship" }, from: [2026, 4], to: [2026, 12],
+    summary: { ja: "サーバー運用を支援するローカル LLM エージェントの Tool-use 学習。", en: "Tool-use training of local LLM agents for supporting server operations." },
+    skills: ["AI Agents", "AWS"],
   },
   {
     // 業務内容は社外に出せないため、あえて抽象的に書いている
     role: "Data Specialist", org: { ja: "株式会社リクルート", en: "Recruit Co., Ltd." }, type: INTERN, from: [2026, 10], to: [2026, 11],
     summary: { ja: "社内の生成 AI 活用を支える基盤づくりに携わる。", en: "Worked on platform development supporting the internal use of generative AI." },
     skills: ["LLM", "AWS"],
+  },
+  {
+    role: "Infrastructure Engineer", org: { ja: "楽天グループ株式会社", en: "Rakuten Group, Inc." }, type: INTERN, from: [2026, 8], to: [2026, 9],
+    summary: { ja: "大規模サービスを支えるデータセンターのアーキテクチャ設計と Linux 運用。", en: "Data center architecture and Linux operations for large-scale services." },
+    skills: ["Data Center Architecture", "Linux"],
   },
   {
     role: "Infrastructure Engineer", org: "VirtualTech Japan", type: INTERN, from: [2025, 9], to: [2026, 6],
