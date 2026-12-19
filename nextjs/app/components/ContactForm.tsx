@@ -4,7 +4,7 @@ import Script from "next/script";
 import { useState, type FormEvent } from "react";
 
 // Turnstile のサイトキーは公開値。ローカル確認では公式テストキー(1x00000000000000000000AA)を環境変数で差し込む
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "TODO_TURNSTILE_SITE_KEY";
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "0x4AAAAAAG3Punsylzb3Ja7s";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
