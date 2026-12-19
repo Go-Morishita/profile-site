@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ContactForm } from "./components/ContactForm";
 import { FadeIn } from "./components/FadeIn";
 
 export default function Home() {
@@ -206,11 +207,11 @@ export default function Home() {
               </div>
             </div>
             <a
-              href="mailto:go.morishita.jp@gmail.com"
+              href="#contact"
               className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 px-4 py-2 text-sm font-medium text-cyan-200 transition hover:-translate-y-0.5 hover:border-cyan-200"
             >
               Contact
-              <span aria-hidden className="text-lg leading-none">↗</span>
+              <span aria-hidden className="text-lg leading-none">↓</span>
             </a>
           </header>
         </FadeIn>
@@ -513,6 +514,19 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="contact" className="scroll-mt-8 space-y-4">
+          <FadeIn>
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                Contact
+              </p>
+              <h2 className="text-2xl font-semibold text-neutral-50">Get in touch</h2>
+            </div>
+          </FadeIn>
+          <FadeIn>
+            <ContactForm />
+          </FadeIn>
+        </section>
       </div>
     </main>
   );
