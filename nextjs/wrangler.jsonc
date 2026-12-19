@@ -19,6 +19,15 @@
       "destination_address": "go.morishita.jp@gmail.com"
     }
   ],
+  // PR ごとの Preview(Workers Builds の `wrangler preview`)用。送れる宛先は検証済みの自分のアドレスだけなので本番と同じ
+  "previews": {
+    "send_email": [
+      {
+        "name": "CONTACT_EMAIL",
+        "destination_address": "go.morishita.jp@gmail.com"
+      }
+    ]
+  },
   "routes": [
     { "pattern": "gomorishita.com", "custom_domain": true },
     { "pattern": "www.gomorishita.com", "custom_domain": true }
