@@ -63,7 +63,7 @@ export function Site({ lang }: { lang: Lang }) {
             </div>
           </FadeIn>
           <div className="flex flex-[1_1_340px] justify-center">
-            <Portrait caption={t.caption} />
+            <Portrait />
           </div>
         </div>
       </header>

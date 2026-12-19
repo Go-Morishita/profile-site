@@ -13,13 +13,12 @@ export function LogoCloud() {
   );
 }
 
-export function Portrait({ caption }: { caption: string }) {
+export function Portrait() {
   return (
     <div className="relative w-full max-w-[320px] px-2.5 py-5">
-      <div className="relative rotate-[2.5deg] bg-white px-3.5 pb-14 pt-3.5 shadow-[0_10px_24px_rgba(11,37,69,.14)]">
+      <div className="relative rotate-[2.5deg] bg-white px-3.5 pb-11 pt-3.5 shadow-[0_10px_24px_rgba(11,37,69,.14)]">
         <span aria-hidden className="absolute left-[36%] top-[-13px] h-[26px] w-[92px] -rotate-[4deg] bg-[#4FC3F7]/55" />
         <Image src="/profile.jpg" alt="Go Morishita" width={320} height={320} priority className="block aspect-square w-full object-cover" />
-        <p className="absolute inset-x-0 bottom-3.5 text-center text-[17px] font-bold">{caption}</p>
       </div>
       <svg viewBox="0 0 120 80" aria-hidden className="bob absolute right-[-30px] top-[-16px] w-[104px]">
         <path d={CLOUD} fill="#B3E5FC" transform="translate(6 5)" />
