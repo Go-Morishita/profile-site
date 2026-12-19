@@ -154,7 +154,7 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
-    padding-left: 78px;
+    padding-left: 60px;
   }
   .timeline::before {
     content: "";
@@ -167,31 +167,32 @@
   .tl-item {
     position: relative;
   }
-  .tl-logo {
+  /* 社名の印は手描きの丸。在籍中のものは水色で塗る(ロゴは各社の許可が要るため使わない) */
+  .tl-item::before {
+    content: "";
     position: absolute;
-    left: -78px;
-    top: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 60px;
-    height: 60px;
-    overflow: hidden;
-    border: 2px solid var(--ink);
-    border-radius: var(--sketch);
+    left: -40px;
+    top: 20px;
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid var(--ink);
+    border-radius: 52% 46% 55% 48%;
     background: #fff;
+  }
+  .tl-item[data-now]::before {
+    background: var(--sky);
   }
   @media (max-width: 640px) {
     .timeline {
-      padding-left: 56px;
+      padding-left: 44px;
     }
     .timeline::before {
       left: 20px;
     }
-    .tl-logo {
-      left: -56px;
-      width: 44px;
-      height: 44px;
+    .tl-item::before {
+      left: -30px;
+      width: 16px;
+      height: 16px;
     }
   }
 

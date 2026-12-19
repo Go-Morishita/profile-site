@@ -73,10 +73,7 @@ export function Site({ lang }: { lang: Lang }) {
           <SectionTitle n="01">{t.experience}</SectionTitle>
           <ol className="timeline">
             {c.experience.map((x) => (
-              <li key={`${x.org}-${x.role}`} className="tl-item">
-                <div className="tl-logo">
-                  <Image src={x.logo} alt={x.org} width={40} height={40} className="h-[66%] w-[66%] object-contain" />
-                </div>
+              <li key={`${x.org}-${x.role}`} className="tl-item" data-now={x.current || undefined}>
                 <FadeIn className="card px-5 py-4 md:px-6">
                   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                     <h3 className="text-[17px] font-semibold">{x.role}</h3>
@@ -120,8 +117,7 @@ export function Site({ lang }: { lang: Lang }) {
           <SectionTitle n="03">{t.education}</SectionTitle>
           <div className="grid gap-5 md:grid-cols-2">
             {c.education.map((e) => (
-              <FadeIn key={e.title + e.period} className="card flex gap-4 p-5 md:p-6">
-                <Image src="/agu-logo.png" alt="Aoyama Gakuin University" width={44} height={54} className="h-[54px] w-11 shrink-0 object-contain" />
+              <FadeIn key={e.title + e.period} className="card p-5 md:p-6">
                 <div className="min-w-0">
                   <p className="date">{e.period}</p>
                   <h3 className="mt-1 text-base font-semibold leading-normal">{e.title}</h3>
@@ -191,8 +187,7 @@ export function Site({ lang }: { lang: Lang }) {
           </div>
         </div>
         <footer className="relative mx-auto mt-16 max-w-[1000px] border-t border-[#0B2545]/15 pt-5 text-xs leading-[1.7] text-[#24425E]">
-          <p>{t.disclaimer}</p>
-          <p className="mt-1">© {new Date().getFullYear()} Go Morishita</p>
+          <p>© {new Date().getFullYear()} Go Morishita</p>
         </footer>
       </section>
     </div>
