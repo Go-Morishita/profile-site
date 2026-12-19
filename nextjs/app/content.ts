@@ -6,47 +6,53 @@ type YM = [number, number];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const INTERN = { ja: "インターン", en: "Internship" };
 
-const experience: { role: string; org: T; type: T; from: YM; to?: YM; summary: T; skills: string[]; logo: string }[] = [
+const experience: { role: string; org: T; type: T; from: YM; to?: YM; summary: T; skills: string[] }[] = [
   {
     role: "Infrastructure Engineer", org: { ja: "楽天グループ株式会社", en: "Rakuten Group, Inc." }, type: INTERN, from: [2026, 8],
     summary: { ja: "大規模サービスを支えるデータセンターのアーキテクチャ設計と Linux 運用。", en: "Data center architecture and Linux operations for large-scale services." },
-    skills: ["Data Center Architecture", "Linux"], logo: "/logos/rakuten.png",
+    skills: ["Data Center Architecture", "Linux"],
   },
   {
     role: "Community Researcher", org: { ja: "東京大学 松尾・岩澤研究室", en: "Matsuo-Iwasawa Lab, The University of Tokyo" },
     type: { ja: "アプレンティスシップ", en: "Apprenticeship" }, from: [2026, 4],
     summary: { ja: "サーバー運用を支援するローカル LLM エージェントの Tool-use 学習。", en: "Tool-use training of local LLM agents for supporting server operations." },
-    skills: ["AI Agents", "AWS"], logo: "/logos/utokyo.png",
+    skills: ["AI Agents", "AWS"],
   },
   {
     role: "Product Manager", org: "Nauh, Inc.", type: INTERN, from: [2025, 12],
     summary: { ja: "AWS 上で RAG を活用した AI SaaS の開発。", en: "Building an AI-powered SaaS with Retrieval-Augmented Generation on AWS." },
-    skills: ["RAG", "AWS", "Next.js"], logo: "/logos/nauh.png",
+    skills: ["RAG", "AWS", "Next.js"],
+  },
+  {
+    // 業務内容は社外に出せないため、あえて抽象的に書いている
+    role: "Data Specialist", org: { ja: "株式会社リクルート", en: "Recruit Co., Ltd." }, type: INTERN, from: [2026, 10], to: [2026, 11],
+    summary: { ja: "社内の生成 AI 活用を支える基盤づくりに携わる。", en: "Worked on platform development supporting the internal use of generative AI." },
+    skills: ["LLM", "AWS"],
   },
   {
     role: "Infrastructure Engineer", org: "VirtualTech Japan", type: INTERN, from: [2025, 9], to: [2026, 6],
     summary: { ja: "Docker 学習教材のコンテナ配信と、Next.js による教材制作。", en: "Containerized delivery and authoring of Docker learning material with Next.js." },
-    skills: ["Docker", "Kubernetes"], logo: "/logos/virtualtech.png",
+    skills: ["Docker", "Kubernetes"],
   },
   {
     role: "Backend Engineer", org: { ja: "株式会社サイバーエージェント", en: "CyberAgent, Inc." }, type: INTERN, from: [2026, 2], to: [2026, 3],
     summary: { ja: "Go College 2026 — Go によるバックエンド開発。", en: "Go College 2026 — backend development with Go." },
-    skills: ["Go"], logo: "/logos/cyberagent.png",
+    skills: ["Go"],
   },
   {
     role: "Software Engineer", org: { ja: "株式会社コムスクエア", en: "Comsquare, Inc." }, type: INTERN, from: [2024, 10], to: [2026, 1],
     summary: { ja: "基幹サービス刷新で、インフラの設計・構築・運用をリード。", en: "Led infrastructure design, implementation, and operations for a renewed core service." },
-    skills: ["AWS", "IaC", "Terraform"], logo: "/logos/comsquare.png",
+    skills: ["AWS", "IaC", "Terraform"],
   },
   {
     role: "Vice Representative", org: "ROLEE, Inc.", type: { ja: "個人事業", en: "Self-employed" }, from: [2025, 1], to: [2025, 7],
     summary: { ja: "Web 案件の小規模デリバリーチームを統括。", en: "Led small delivery squads for web projects." },
-    skills: ["Next.js", "Google Apps Script"], logo: "/logos/rolee.png",
+    skills: ["Next.js", "Google Apps Script"],
   },
   {
     role: "Software Engineer", org: { ja: "Sky株式会社", en: "Sky Inc." }, type: INTERN, from: [2024, 8], to: [2024, 9],
     summary: { ja: "Next.js による Web アプリケーションの機能開発。", en: "Feature development for a web application with Next.js." },
-    skills: ["Next.js"], logo: "/logos/sky.png",
+    skills: ["Next.js"],
   },
 ];
 
@@ -135,7 +141,6 @@ const ui = {
     experience: "経歴", projects: "プロジェクト", education: "学歴", awards: "受賞", certifications: "資格", skills: "スキル",
     contact: "お問い合わせ", contactLead: "お仕事のご相談やご質問など、お気軽にどうぞ。メールでお返事します。",
     now: "現在", verify: "認証を確認", more: "そのほかは GitHub へ", source: "ソースコード",
-    disclaimer: "記載の社名・大学名・ロゴは各社・各大学の商標または登録商標です。提携や推薦の関係を示すものではありません。",
   },
   en: {
     navExperience: "Experience", navProjects: "Projects", navContact: "Contact",
@@ -149,7 +154,6 @@ const ui = {
     experience: "Experience", projects: "Projects", education: "Education", awards: "Awards", certifications: "Certifications", skills: "Skills",
     contact: "Get in touch", contactLead: "Questions, ideas, or opportunities — feel free to reach out. I'll reply by email.",
     now: "Now", verify: "Verify", more: "More on GitHub", source: "Source",
-    disclaimer: "Company and university names and logos are trademarks of their respective owners. Their use does not imply affiliation or endorsement.",
   },
 };
 
