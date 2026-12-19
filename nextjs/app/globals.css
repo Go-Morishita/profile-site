@@ -1,118 +1,345 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: dark;
-}
+/* 手描きノート風のデザイン。方眼の紙に、紺の手描き線と水色の影でカードを描く */
 
-body {
-  background-color: #070a12;
-}
-
-/* ---------------------------------------------
-   Modern aurora background
-   （ベースのグラデーション + ゆっくり漂う光の玉 + 微細なグリッド）
---------------------------------------------- */
-.aurora-scene {
-  contain: paint;
-  background:
-    radial-gradient(120% 80% at 50% -10%, #16233f 0%, rgba(7, 10, 18, 0) 60%),
-    linear-gradient(180deg, #0b1120 0%, #070a12 55%, #05070d 100%);
-}
-
-.aurora-scene .orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.42;
-  /* 合成レイヤーに固定してスクロール中の再描画を避ける */
-  transform: translateZ(0);
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-/* 四隅を落として中央のコンテンツを引き立てるビネット */
-.aurora-scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    115% 75% at 50% 40%,
-    rgba(5, 7, 13, 0) 45%,
-    rgba(5, 7, 13, 0.55) 100%
-  );
-}
-
-.aurora-scene .orb-1 {
-  top: -14vmax;
-  left: -10vmax;
-  width: 52vmax;
-  height: 52vmax;
-  background: radial-gradient(circle at 35% 35%, #22d3ee 0%, rgba(34, 211, 238, 0) 70%);
-  animation: orb-drift-a 26s ease-in-out infinite;
-}
-
-.aurora-scene .orb-2 {
-  top: 18vmax;
-  right: -16vmax;
-  width: 46vmax;
-  height: 46vmax;
-  background: radial-gradient(circle at 60% 40%, #6366f1 0%, rgba(99, 102, 241, 0) 70%);
-  animation: orb-drift-b 32s ease-in-out infinite;
-}
-
-.aurora-scene .orb-3 {
-  bottom: -20vmax;
-  left: 20%;
-  width: 48vmax;
-  height: 48vmax;
-  background: radial-gradient(circle at 50% 50%, #2dd4bf 0%, rgba(45, 212, 191, 0) 70%);
-  animation: orb-drift-c 38s ease-in-out infinite;
-  opacity: 0.3;
-}
-
-.aurora-scene .grid-overlay {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(120% 90% at 50% 0%, #000 0%, transparent 75%);
-  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 0%, transparent 75%);
-}
-
-@keyframes orb-drift-a {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
+@layer base {
+  :root {
+    color-scheme: light;
+    --ink: #0b2545;
+    --muted: #2a405a;
+    --accent: #0277bd;
+    --sky: #4fc3f7;
+    --sky-light: #b3e5fc;
+    /* 手で引いたような少しいびつな角丸 */
+    --sketch: 18px 6px 16px 8px / 8px 16px 6px 18px;
   }
-  50% {
-    transform: translate3d(6vmax, 4vmax, 0) scale(1.12);
+  body {
+    background-color: #f7fbfe;
+    background-image: linear-gradient(#e6f3fa 1px, transparent 1px), linear-gradient(90deg, #e6f3fa 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--ink);
+    font-family: var(--font-zen), sans-serif;
+    /* 丸ゴシックの 400 は細く見えるので 500 を基準にする */
+    font-weight: 500;
+  }
+  a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 2px;
   }
 }
 
-@keyframes orb-drift-b {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1.05);
+@layer components {
+  .hand {
+    font-family: var(--font-caveat), cursive;
   }
-  50% {
-    transform: translate3d(-7vmax, 5vmax, 0) scale(0.92);
+  .muted {
+    color: var(--muted);
+  }
+  .date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .now {
+    padding: 1px 9px;
+    border: 1.5px solid #c2410c;
+    border-radius: 999px;
+    color: #c2410c;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .nav-link {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* ---- header ---- */
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-family: var(--font-caveat), cursive;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .logo:hover svg {
+    animation: bob 1.2s ease-in-out infinite;
+  }
+  .hero {
+    position: relative;
+    padding-bottom: 24px;
+  }
+  .role {
+    align-self: flex-start;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hl {
+    background-image: linear-gradient(var(--sky-light), var(--sky-light));
+    background-repeat: no-repeat;
+    background-position: 0 90%;
+    background-size: 100% 40%;
+    animation: hl 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.4s backwards;
+  }
+
+  /* ---- buttons / toggles ---- */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 18px;
+    border: 2px solid var(--ink);
+    border-radius: var(--sketch);
+    background: #fff;
+    box-shadow: 3px 3px 0 var(--ink);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .pill:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
+    color: var(--ink);
+  }
+  .pill-primary {
+    background: var(--sky);
+  }
+  .seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 2px solid var(--ink);
+    border-radius: var(--sketch);
+    background: #fff;
+  }
+  .seg > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    min-width: 52px;
+    padding: 0 12px;
+    border-radius: 10px 4px 9px 5px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .seg > [aria-current="true"] {
+    background: var(--sky);
+  }
+  .mono-icon {
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  /* ---- experience timeline ---- */
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-left: 78px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 29px;
+    top: 14px;
+    bottom: 40px;
+    border-left: 2.5px dashed rgba(11, 37, 69, 0.4);
+  }
+  .tl-item {
+    position: relative;
+  }
+  .tl-logo {
+    position: absolute;
+    left: -78px;
+    top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    border-radius: var(--sketch);
+    background: #fff;
+  }
+  @media (max-width: 640px) {
+    .timeline {
+      padding-left: 56px;
+    }
+    .timeline::before {
+      left: 20px;
+    }
+    .tl-logo {
+      left: -56px;
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  /* ---- cards / chips ---- */
+  .card {
+    border: 2px solid var(--ink);
+    border-radius: var(--sketch);
+    background: #fff;
+    box-shadow: 4px 4px 0 var(--sky);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--sky);
+  }
+  .form:hover {
+    transform: none;
+    box-shadow: 4px 4px 0 var(--sky);
+  }
+  .proj-art {
+    border-bottom: 2px solid var(--ink);
+  }
+  .chip {
+    padding: 4px 10px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .chip-solid {
+    font-size: 13px;
+  }
+  .tone-0 {
+    background: #d4f0fc;
+  }
+  .tone-1 {
+    background: #ffedb3;
+  }
+  .tone-2 {
+    background: #d8f4eb;
+  }
+
+  /* ---- skills: 付箋 ---- */
+  .skill {
+    position: relative;
+    padding: 30px 22px 24px;
+    box-shadow: 0 8px 16px rgba(11, 37, 69, 0.1);
+  }
+  .skill.tone-0 {
+    rotate: -1deg;
+  }
+  .skill.tone-1 {
+    rotate: 0.8deg;
+  }
+  .skill.tone-2 {
+    rotate: -0.6deg;
+  }
+  .skill::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -11px;
+    width: 80px;
+    height: 22px;
+    margin-left: -40px;
+    background: rgba(255, 255, 255, 0.75);
+    transform: rotate(-3deg);
+  }
+
+  /* ---- section titles ---- */
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .sec-title h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .sec-num {
+    font-size: 34px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  /* ---- contact form ---- */
+  .contact {
+    padding-bottom: 40px;
+  }
+  .label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .field {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 2px solid var(--ink);
+    border-radius: var(--sketch);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  textarea.field {
+    height: auto;
+    padding: 12px 14px;
+    resize: vertical;
+  }
+  .field:focus-visible {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.35);
+  }
+
+  /* ---- animations ---- */
+  .bob {
+    animation: bob 4s ease-in-out infinite;
+  }
+  .draw {
+    stroke-dasharray: 600;
+    animation: draw 1.6s ease-out 0.7s backwards;
   }
 }
 
-@keyframes orb-drift-c {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(4vmax, -6vmax, 0) scale(1.1);
-  }
+@keyframes bob {
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 600; }
+}
+@keyframes hl {
+  from { background-size: 0 40%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora-scene .orb {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

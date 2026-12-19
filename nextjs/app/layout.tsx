@@ -1,35 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caveat, Zen_Maru_Gothic } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// 本文は丸ゴシック、見出し番号やキャプションなどの飾りは手書き風の Caveat
+const zen = Zen_Maru_Gothic({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-zen", preload: false });
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 
 export const metadata: Metadata = {
-  title: "Go Morishita",
-  description:
-    "Full-stack engineer with cloud and infrastructure at the core. Building AI-powered SaaS on AWS, and working on data center architecture and Linux at Rakuten.",
+  metadataBase: new URL("https://gomorishita.com"),
+  alternates: { languages: { ja: "/", en: "/en/" } },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-neutral-950 text-neutral-50 antialiased selection:bg-cyan-500/30 selection:text-white`}
-      >
-        {children}
-      </body>
+    <html lang="ja" className={`${zen.variable} ${caveat.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
