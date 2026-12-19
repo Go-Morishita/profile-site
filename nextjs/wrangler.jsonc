@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "profile-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // next build（output: "export"）の静的ファイルを配信する
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // www → apex のリダイレクトを Worker で行うため、全リクエストを先に Worker に通す
+    // ponytail: アセットもすべて Worker 呼び出しに数えられる（無料枠 10 万/日）。足りなくなったら www をリダイレクトルールに移し ["/api/*"] に絞る
+    "run_worker_first": true
+  },
+  // お問い合わせメールは自分の検証済みアドレスにだけ送る（無料プランで送れる範囲）
+  "send_email": [
+    {
+      "name": "CONTACT_EMAIL",
+      "destination_address": "go.morishita.jp@gmail.com"
+    }
+  ],
+  "routes": [
+    { "pattern": "gomorishita.com", "custom_domain": true },
+    { "pattern": "www.gomorishita.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
