@@ -127,7 +127,7 @@ const ui = {
     navExperience: "経歴", navProjects: "プロジェクト", navContact: "お問い合わせ",
     langGroup: "言語",
     role: "フルスタックエンジニア · 東京 / リモート",
-    hello: "こんにちは!", name: "森下 剛です。",
+    hello: "こんにちは!", name: "森下 剛です!",
     intro: [
       "クラウド(インフラ)を軸に、AI を活用した SaaS づくりを得意とするフルスタックエンジニアです。AWS 上のクラウドネイティブな設計と LLM を組み合わせ、RAG やエージェント型ワークフロー、小さなチームが速く動ける基盤を一貫して設計・開発しています。",
       "現在は楽天でインフラエンジニアのインターンとして、データセンターのアーキテクチャと Linux に携わっています。将来は国境を越えてインパクトのあるプロダクトをつくりたいと考えています。",
@@ -141,7 +141,7 @@ const ui = {
     navExperience: "Experience", navProjects: "Projects", navContact: "Contact",
     langGroup: "Language",
     role: "Full-stack engineer · Tokyo / Remote",
-    hello: "Hello!!", name: "I'm Go Morishita.",
+    hello: "Hello!", name: "I'm Go Morishita!",
     intro: [
       "I'm a full-stack engineer with cloud (infrastructure) at the core, specialized in building AI-powered SaaS products. By combining LLMs with cloud-native architectures on AWS, I design and ship scalable services end-to-end — focusing on RAG, agentic workflows, and platforms that let small teams move fast.",
       "Currently at Rakuten as an infrastructure engineer intern, working on data center architecture and Linux. Looking ahead, I aspire to work globally and build products that make an impact across borders.",

@@ -70,7 +70,19 @@
     font-size: 32px;
     font-weight: 700;
     line-height: 1;
+    white-space: nowrap;
     text-decoration: none;
+  }
+  @media (max-width: 639px) {
+    .logo {
+      gap: 5px;
+      font-size: 23px;
+    }
+  }
+  @media (max-width: 359px) {
+    .logo {
+      font-size: 20px;
+    }
   }
   .logo:hover svg {
     animation: bob 1.2s ease-in-out infinite;
@@ -138,6 +150,14 @@
     font-weight: 700;
     text-decoration: none;
   }
+  @media (max-width: 639px) {
+    .seg > * {
+      height: 32px;
+      min-width: 36px;
+      padding: 0 7px;
+      font-size: 13px;
+    }
+  }
   .seg > [aria-current="true"] {
     background: var(--sky);
   }
@@ -162,7 +182,9 @@
     left: 29px;
     top: 14px;
     bottom: 40px;
-    border-left: 2.5px dashed rgba(11, 37, 69, 0.4);
+    /* 点線は border ではなくグラデーションで描く(スマホのブラウザでも同じ濃さで出る) */
+    width: 2.5px;
+    background: linear-gradient(rgba(11, 37, 69, 0.55) 55%, transparent 0) 0 0 / 100% 11px;
   }
   .tl-item {
     position: relative;
@@ -186,7 +208,7 @@
       padding-left: 56px;
     }
     .timeline::before {
-      left: 20px;
+      left: 21px;
     }
     .tl-logo {
       left: -56px;

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 -20 110 110">
+  <style>.s{stroke:#0B2545}@media (prefers-color-scheme:dark){.s{stroke:#fff}}</style>
+  <g transform="rotate(-6 57 35)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 66a20 20 0 0 1-2-39.8A26 26 0 0 1 79 22a21 21 0 0 1 9 44z" fill="#B3E5FC" transform="translate(7 6)"/>
+    <path class="s" d="M30 66a20 20 0 0 1-2-39.8A26 26 0 0 1 79 22a21 21 0 0 1 9 44z" stroke-width="8"/>
+    <path class="s" d="M40 50q8 6 16 0" stroke-width="6.5"/>
+  </g>
+</svg>
