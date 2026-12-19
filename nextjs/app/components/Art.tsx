@@ -5,7 +5,7 @@ const CLOUD = "M30 66a20 20 0 0 1-2-39.8A26 26 0 0 1 79 22a21 21 0 0 1 9 44z";
 
 export function LogoCloud() {
   return (
-    <svg viewBox="0 0 120 80" aria-hidden className="h-[30px] w-[45px] -rotate-6">
+    <svg viewBox="0 0 120 80" aria-hidden className="h-[22px] w-[33px] shrink-0 -rotate-6 sm:h-[30px] sm:w-[45px]">
       <path d={CLOUD} fill="#B3E5FC" transform="translate(7 6)" />
       <path d={CLOUD} fill="none" stroke="#0B2545" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" />
       <path d="M40 50q8 6 16 0" fill="none" stroke="#0B2545" strokeWidth="5" strokeLinecap="round" />

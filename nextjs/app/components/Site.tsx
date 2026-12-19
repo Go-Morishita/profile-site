@@ -21,20 +21,27 @@ export function Site({ lang }: { lang: Lang }) {
 
   return (
     <div lang={lang} className="min-h-screen overflow-x-clip">
-      <header className="hero px-6">
-        <nav className="relative mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-3 py-5">
+      <header className="hero px-4 min-[360px]:px-6">
+        <nav className="relative mx-auto flex max-w-[1120px] items-center justify-between gap-2 py-4 sm:gap-3 sm:py-5">
           <Link href={lang === "ja" ? "/" : "/en/"} className="logo">
             <LogoCloud />
             Go Morishita
           </Link>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-semibold">
+          <div className="flex shrink-0 items-center gap-2 text-[15px] font-semibold sm:gap-5">
             <a href="#experience" className="nav-link hidden sm:inline">{t.navExperience}</a>
             <a href="#projects" className="nav-link hidden sm:inline">{t.navProjects}</a>
             <div role="group" aria-label={t.langGroup} className="seg">
               <Link href="/" hrefLang="ja" aria-current={lang === "ja" ? "true" : undefined}>日本語</Link>
               <Link href="/en/" hrefLang="en" aria-current={lang === "en" ? "true" : undefined}>EN</Link>
             </div>
-            <a href="#contact" className="pill pill-primary">{t.navContact}</a>
+            {/* スマホ幅では1行に収めるため封筒アイコンだけにする */}
+            <a href="#contact" aria-label={t.navContact} className="pill pill-primary max-sm:w-11 max-sm:justify-center max-sm:px-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden className="sm:hidden">
+                <rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
+                <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+              </svg>
+              <span className="max-sm:hidden">{t.navContact}</span>
+            </a>
           </div>
         </nav>
 
@@ -49,9 +56,9 @@ export function Site({ lang }: { lang: Lang }) {
             {t.intro.map((p) => (
               <p key={p.slice(0, 16)} className="text-base leading-[1.9] text-[#24425E]">{p}</p>
             ))}
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex gap-2 max-[359px]:gap-1.5 sm:flex-wrap sm:gap-2.5">
               {links.map((l) => (
-                <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="pill gap-2">
+                <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="pill gap-2 max-sm:flex-auto max-sm:justify-center max-sm:gap-1.5 max-sm:px-1 max-sm:text-[13px] max-[359px]:gap-1 max-[359px]:text-[12px]">
                   {l.mono ? (
                     <span aria-hidden className="mono-icon" style={{ "--icon": `url(${l.icon})` } as CSSProperties} />
                   ) : (
