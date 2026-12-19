@@ -4,7 +4,7 @@ import { Site } from "../components/Site";
 export const metadata: Metadata = {
   title: "Go Morishita",
   description:
-    "Full-stack engineer with cloud and infrastructure at the core. Building AI-powered SaaS on AWS, and working on data center architecture and Linux at Rakuten.",
+    "Full-stack engineer with infrastructure at the core. Building AI-powered SaaS on AWS as a product manager at Nauh.",
 };
 
 export default function HomeEn() {
