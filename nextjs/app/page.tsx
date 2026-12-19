@@ -170,7 +170,7 @@ export default function Home() {
   const links = [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/go-morishita", handle: "go-morishita", iconPath: "/linkedin-icon.svg" },
     { label: "GitHub", href: "https://github.com/Go-Morishita", handle: "Go-Morishita", iconPath: "/github-icon.svg" },
-    { label: "Zenn", href: "https://zenn.dev/go_morishita", handle: "go_morishita" },
+    { label: "Zenn", href: "https://zenn.dev/go_morishita", handle: "go_morishita", iconPath: "/zenn-icon.svg" },
     { label: "CV", href: "https://www.notion.so/your-cv-link", handle: "Notion" },
   ];
   const defaultLinkIcon = "/file.svg";
