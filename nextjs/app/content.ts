@@ -114,17 +114,18 @@ const skills: { label: T; items: string[] }[] = [
   { label: { ja: "クラウド・インフラ", en: "Cloud & Infrastructure" }, items: ["AWS", "Terraform", "Docker", "Kubernetes", "CI/CD", "Linux", "Data Center"] },
 ];
 
+// mono: 単色のアイコンは文字色で塗る(CSS の mask)。LinkedIn と Zenn はブランド色のまま表示する
 export const links = [
-  { label: "GitHub", href: "https://github.com/Go-Morishita" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/go-morishita" },
-  { label: "Zenn", href: "https://zenn.dev/go_morishita" },
-  { label: "CV", href: "https://www.notion.so/your-cv-link" },
+  { label: "GitHub", href: "https://github.com/Go-Morishita", icon: "/github-icon.svg", mono: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/go-morishita", icon: "/linkedin-icon.svg" },
+  { label: "Zenn", href: "https://zenn.dev/go_morishita", icon: "/zenn-icon.svg" },
+  { label: "CV", href: "https://www.notion.so/your-cv-link", icon: "/file.svg", mono: true },
 ];
 
 const ui = {
   ja: {
     navExperience: "経歴", navProjects: "プロジェクト", navContact: "お問い合わせ",
-    themeGroup: "デザインの切り替え", themeSky: "空", themeNote: "ノート", langGroup: "言語",
+    langGroup: "言語",
     role: "フルスタックエンジニア · 東京 / リモート",
     hello: "こんにちは!", name: "森下 剛です。",
     intro: [
@@ -139,7 +140,7 @@ const ui = {
   },
   en: {
     navExperience: "Experience", navProjects: "Projects", navContact: "Contact",
-    themeGroup: "Switch design", themeSky: "Sky", themeNote: "Note", langGroup: "Language",
+    langGroup: "Language",
     role: "Full-stack engineer · Tokyo / Remote",
     hello: "Hello!!", name: "I'm Go Morishita.",
     intro: [

@@ -1,45 +1,26 @@
 @import "tailwindcss";
 
-/* 2つのデザイン(空 = sky / ノート = note)を <html data-theme> で切り替える。
-   マークアップは共通で、見た目の差はこのファイルに集める */
+/* 手描きノート風のデザイン。方眼の紙に、紺の手描き線と水色の影でカードを描く */
 
 @layer base {
   :root {
     color-scheme: light;
     --ink: #0b2545;
-    --muted: #3f5266;
+    --muted: #2a405a;
     --accent: #0277bd;
     --sky: #4fc3f7;
     --sky-light: #b3e5fc;
-    --sky-pale: #e1f5fe;
-  }
-  html[data-theme="sky"] {
-    --bg: #f4fbff;
-    --font-body: var(--font-noto), sans-serif;
-    --font-head: var(--font-outfit), var(--font-noto), sans-serif;
-  }
-  html[data-theme="note"] {
-    --bg: #f7fbfe;
-    --font-body: var(--font-zen), sans-serif;
-    --font-head: var(--font-zen), sans-serif;
+    /* 手で引いたような少しいびつな角丸 */
+    --sketch: 18px 6px 16px 8px / 8px 16px 6px 18px;
   }
   body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-  }
-  html[data-theme="sky"] body {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  html[data-theme="note"] body {
+    background-color: #f7fbfe;
     background-image: linear-gradient(#e6f3fa 1px, transparent 1px), linear-gradient(90deg, #e6f3fa 1px, transparent 1px);
     background-size: 32px 32px;
-    /* 丸ゴシックの 400 は細く見えるので 500 を基準にし、macOS の細めの描画(antialiased)も外す */
-    --muted: #2a405a;
+    color: var(--ink);
+    font-family: var(--font-zen), sans-serif;
+    /* 丸ゴシックの 400 は細く見えるので 500 を基準にする */
     font-weight: 500;
-    -webkit-font-smoothing: auto;
-    -moz-osx-font-smoothing: auto;
   }
   a {
     color: var(--accent);
@@ -55,14 +36,6 @@
 }
 
 @layer components {
-  html[data-theme="sky"] .only-note,
-  html[data-theme="note"] .only-sky {
-    display: none !important;
-  }
-
-  .head {
-    font-family: var(--font-head);
-  }
   .hand {
     font-family: var(--font-caveat), cursive;
   }
@@ -71,12 +44,14 @@
   }
   .date {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--accent);
   }
   .now {
     padding: 1px 9px;
+    border: 1.5px solid #c2410c;
     border-radius: 999px;
+    color: #c2410c;
     font-size: 11px;
     font-weight: 700;
   }
@@ -85,16 +60,37 @@
     text-decoration: none;
   }
 
-  /* ---- hero ---- */
+  /* ---- header ---- */
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-family: var(--font-caveat), cursive;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .logo:hover svg {
+    animation: bob 1.2s ease-in-out infinite;
+  }
   .hero {
     position: relative;
-    overflow: hidden;
+    padding-bottom: 24px;
   }
   .role {
     align-self: flex-start;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--accent);
+  }
+  .hl {
+    background-image: linear-gradient(var(--sky-light), var(--sky-light));
+    background-repeat: no-repeat;
+    background-position: 0 90%;
+    background-size: 100% 40%;
+    animation: hl 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.4s backwards;
   }
 
   /* ---- buttons / toggles ---- */
@@ -103,36 +99,53 @@
     align-items: center;
     height: 44px;
     padding: 0 18px;
+    border: 2px solid var(--ink);
+    border-radius: var(--sketch);
     background: #fff;
+    box-shadow: 3px 3px 0 var(--ink);
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
+    transition: transform 0.15s, box-shadow 0.15s;
   }
   .pill:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
     color: var(--ink);
+  }
+  .pill-primary {
+    background: var(--sky);
   }
   .seg {
     display: inline-flex;
     gap: 2px;
     padding: 3px;
+    border: 2px solid var(--ink);
+    border-radius: var(--sketch);
+    background: #fff;
   }
   .seg > * {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 38px;
+    height: 36px;
     min-width: 52px;
     padding: 0 12px;
-    border: 0;
-    background: transparent;
+    border-radius: 10px 4px 9px 5px;
     color: var(--ink);
-    font: inherit;
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
-    cursor: pointer;
+  }
+  .seg > [aria-current="true"] {
+    background: var(--sky);
+  }
+  .mono-icon {
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
   }
 
   /* ---- experience timeline ---- */
@@ -149,6 +162,7 @@
     left: 29px;
     top: 14px;
     bottom: 40px;
+    border-left: 2.5px dashed rgba(11, 37, 69, 0.4);
   }
   .tl-item {
     position: relative;
@@ -163,6 +177,8 @@
     width: 60px;
     height: 60px;
     overflow: hidden;
+    border: 2px solid var(--ink);
+    border-radius: var(--sketch);
     background: #fff;
   }
   @media (max-width: 640px) {
@@ -181,23 +197,69 @@
 
   /* ---- cards / chips ---- */
   .card {
+    border: 2px solid var(--ink);
+    border-radius: var(--sketch);
     background: #fff;
+    box-shadow: 4px 4px 0 var(--sky);
     transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--sky);
+  }
+  .form:hover {
+    transform: none;
+    box-shadow: 4px 4px 0 var(--sky);
+  }
+  .proj-art {
+    border-bottom: 2px solid var(--ink);
   }
   .chip {
     padding: 4px 10px;
+    border: 1.5px solid var(--ink);
     border-radius: 999px;
-    background: var(--sky-pale);
+    background: #fff;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 700;
   }
   .chip-solid {
-    background: #fff;
     font-size: 13px;
   }
+  .tone-0 {
+    background: #d4f0fc;
+  }
+  .tone-1 {
+    background: #ffedb3;
+  }
+  .tone-2 {
+    background: #d8f4eb;
+  }
+
+  /* ---- skills: 付箋 ---- */
   .skill {
     position: relative;
-    padding: 24px 22px;
+    padding: 30px 22px 24px;
+    box-shadow: 0 8px 16px rgba(11, 37, 69, 0.1);
+  }
+  .skill.tone-0 {
+    rotate: -1deg;
+  }
+  .skill.tone-1 {
+    rotate: 0.8deg;
+  }
+  .skill.tone-2 {
+    rotate: -0.6deg;
+  }
+  .skill::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -11px;
+    width: 80px;
+    height: 22px;
+    margin-left: -40px;
+    background: rgba(255, 255, 255, 0.75);
+    transform: rotate(-3deg);
   }
 
   /* ---- section titles ---- */
@@ -207,7 +269,6 @@
     gap: 14px;
   }
   .sec-title h2 {
-    font-family: var(--font-head);
     font-size: 32px;
     line-height: 1.2;
     font-weight: 700;
@@ -219,6 +280,9 @@
   }
 
   /* ---- contact form ---- */
+  .contact {
+    padding-bottom: 40px;
+  }
   .label {
     display: flex;
     flex-direction: column;
@@ -231,11 +295,13 @@
     width: 100%;
     height: 46px;
     padding: 0 14px;
-    background: #f7fbfe;
+    border: 2px solid var(--ink);
+    border-radius: var(--sketch);
+    background: #fff;
     color: var(--ink);
     font: inherit;
     font-size: 15px;
-    font-weight: 400;
+    font-weight: 500;
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
@@ -249,226 +315,9 @@
     box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.35);
   }
 
-  /* ===================== 空(sky) ===================== */
-  html[data-theme="sky"] .hero {
-    background: #ddf2fc;
-    padding-bottom: 150px;
-  }
-  html[data-theme="sky"] .role {
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: #fff;
-  }
-  html[data-theme="sky"] .pill {
-    border-radius: 999px;
-  }
-  html[data-theme="sky"] .pill:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(2, 119, 189, 0.15);
-  }
-  html[data-theme="sky"] .pill-primary {
-    background: var(--ink);
-    color: #fff;
-  }
-  html[data-theme="sky"] .seg {
-    border-radius: 999px;
-    background: var(--sky-light);
-  }
-  html[data-theme="sky"] .seg > * {
-    border-radius: 999px;
-  }
-  /* 選択中:言語はリンクの aria-current、テーマは <html data-theme> で決める */
-  html[data-theme="sky"] .seg > [aria-current="true"],
-  html[data-theme="sky"] .seg > [data-value="sky"] {
-    background: #fff;
-    box-shadow: 0 1px 4px rgba(11, 37, 69, 0.16);
-  }
-  html[data-theme="sky"] .now {
-    background: var(--sky-pale);
-  }
-  html[data-theme="sky"] .timeline::before {
-    border-left: 3px dashed #9fdcf7;
-  }
-  html[data-theme="sky"] .tl-logo {
-    border: 3px solid var(--sky-light);
-    border-radius: 50%;
-  }
-  html[data-theme="sky"] .card {
-    border-radius: 20px;
-    box-shadow: 0 2px 0 #e1f0f8;
-  }
-  html[data-theme="sky"] .card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 30px rgba(2, 119, 189, 0.14);
-  }
-  html[data-theme="sky"] .form:hover {
-    transform: none;
-  }
-  html[data-theme="sky"] .tone-0 {
-    background: var(--sky-pale);
-  }
-  html[data-theme="sky"] .tone-1 {
-    background: #fff3d1;
-  }
-  html[data-theme="sky"] .tone-2 {
-    background: #ddf5ee;
-  }
-  html[data-theme="sky"] .skill {
-    border-radius: 22px;
-  }
-  html[data-theme="sky"] .contact {
-    position: relative;
-    margin-top: 16px;
-    padding-top: 120px;
-    padding-bottom: 40px;
-    background: var(--sky);
-  }
-  html[data-theme="sky"] .contact .sec-title h2 {
-    font-size: 40px;
-  }
-  html[data-theme="sky"] .field {
-    border: 1.5px solid #d6eaf5;
-    border-radius: 12px;
-  }
-
-  /* ===================== ノート(note) ===================== */
-  html[data-theme="note"] {
-    --sketch: 18px 6px 16px 8px / 8px 16px 6px 18px;
-  }
-  html[data-theme="note"] .hero {
-    padding-bottom: 24px;
-  }
-  html[data-theme="note"] .role {
-    font-weight: 700;
-  }
-  html[data-theme="note"] .hl {
-    background-image: linear-gradient(var(--sky-light), var(--sky-light));
-    background-repeat: no-repeat;
-    background-position: 0 90%;
-    background-size: 100% 40%;
-    animation: hl 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.4s backwards;
-  }
-  html[data-theme="note"] .pill {
-    border: 2px solid var(--ink);
-    border-radius: var(--sketch);
-    box-shadow: 3px 3px 0 var(--ink);
-    font-weight: 700;
-  }
-  html[data-theme="note"] .pill:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 var(--ink);
-  }
-  html[data-theme="note"] .pill-primary {
-    background: var(--sky);
-  }
-  html[data-theme="note"] .seg {
-    border: 2px solid var(--ink);
-    border-radius: var(--sketch);
-    background: #fff;
-  }
-  html[data-theme="note"] .seg > * {
-    height: 36px;
-    border-radius: 10px 4px 9px 5px;
-  }
-  html[data-theme="note"] .seg > [aria-current="true"],
-  html[data-theme="note"] .seg > [data-value="note"] {
-    background: var(--sky);
-  }
-  html[data-theme="note"] .now {
-    border: 1.5px solid #c2410c;
-    color: #c2410c;
-  }
-  html[data-theme="note"] .date {
-    font-weight: 700;
-  }
-  html[data-theme="note"] .timeline::before {
-    border-left: 2.5px dashed rgba(11, 37, 69, 0.4);
-  }
-  html[data-theme="note"] .tl-logo {
-    border: 2px solid var(--ink);
-    border-radius: var(--sketch);
-  }
-  html[data-theme="note"] .card {
-    border: 2px solid var(--ink);
-    border-radius: var(--sketch);
-    box-shadow: 4px 4px 0 var(--sky);
-  }
-  html[data-theme="note"] .card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--sky);
-  }
-  html[data-theme="note"] .form:hover {
-    transform: none;
-    box-shadow: 4px 4px 0 var(--sky);
-  }
-  html[data-theme="note"] .proj-art {
-    border-bottom: 2px solid var(--ink);
-  }
-  html[data-theme="note"] .chip {
-    border: 1.5px solid var(--ink);
-    background: #fff;
-    font-weight: 700;
-  }
-  html[data-theme="note"] .tone-0 {
-    background: #d4f0fc;
-  }
-  html[data-theme="note"] .tone-1 {
-    background: #ffedb3;
-  }
-  html[data-theme="note"] .tone-2 {
-    background: #d8f4eb;
-  }
-  html[data-theme="note"] .skill {
-    padding-top: 30px;
-    box-shadow: 0 8px 16px rgba(11, 37, 69, 0.1);
-  }
-  html[data-theme="note"] .skill.tone-0 {
-    rotate: -1deg;
-  }
-  html[data-theme="note"] .skill.tone-1 {
-    rotate: 0.8deg;
-  }
-  html[data-theme="note"] .skill.tone-2 {
-    rotate: -0.6deg;
-  }
-  html[data-theme="note"] .skill::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: -11px;
-    width: 80px;
-    height: 22px;
-    margin-left: -40px;
-    background: rgba(255, 255, 255, 0.75);
-    transform: rotate(-3deg);
-  }
-  html[data-theme="note"] .contact {
-    padding-bottom: 40px;
-  }
-  html[data-theme="note"] .field {
-    font-weight: 500;
-    border: 2px solid var(--ink);
-    border-radius: var(--sketch);
-    background: #fff;
-  }
-
   /* ---- animations ---- */
-  .drift {
-    animation: drift 16s ease-in-out infinite;
-  }
-  .spin {
-    animation: spin 50s linear infinite;
-  }
-  .float {
-    animation: float 6s ease-in-out infinite;
-  }
   .bob {
     animation: bob 4s ease-in-out infinite;
-  }
-  .tw {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: tw 2.6s ease-in-out infinite;
   }
   .draw {
     stroke-dasharray: 600;
@@ -476,20 +325,8 @@
   }
 }
 
-@keyframes drift {
-  50% { transform: translateX(44px); }
-}
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-@keyframes float {
-  50% { transform: translateY(-10px); }
-}
 @keyframes bob {
   50% { transform: translateY(-8px) rotate(3deg); }
-}
-@keyframes tw {
-  50% { transform: scale(0.5); opacity: 0.4; }
 }
 @keyframes draw {
   from { stroke-dashoffset: 600; }

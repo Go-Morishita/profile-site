@@ -1,15 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { getContent, links, type Lang } from "../content";
-import { AwardIcon, CertIcon, CodeIcon, ContactWave, MailArt, Portrait, SkyBackdrop } from "./Art";
+import { AwardIcon, CertIcon, CodeIcon, LogoCloud, MailArt, Portrait } from "./Art";
 import { ContactForm } from "./ContactForm";
 import { FadeIn } from "./FadeIn";
-import { ThemeToggle } from "./ThemeToggle";
 
 function SectionTitle({ n, children }: { n: string; children: string }) {
   return (
     <div className="sec-title">
-      <span className="only-note hand sec-num">{n}</span>
+      <span className="hand sec-num">{n}</span>
       <h2>{children}</h2>
     </div>
   );
@@ -22,16 +22,14 @@ export function Site({ lang }: { lang: Lang }) {
   return (
     <div lang={lang} className="min-h-screen overflow-x-clip">
       <header className="hero px-6">
-        <SkyBackdrop />
         <nav className="relative mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-3 py-5">
-          <span className="head flex items-center gap-2.5 text-xl font-semibold">
-            <svg width="34" height="24" viewBox="0 0 36 26" aria-hidden><path d="M9 25a8 8 0 0 1-1-15.9A10 10 0 0 1 27 8a8.5 8.5 0 0 1 0 17z" fill="#4FC3F7" /></svg>
+          <Link href={lang === "ja" ? "/" : "/en/"} className="logo">
+            <LogoCloud />
             Go Morishita
-          </span>
+          </Link>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-semibold">
             <a href="#experience" className="nav-link hidden sm:inline">{t.navExperience}</a>
             <a href="#projects" className="nav-link hidden sm:inline">{t.navProjects}</a>
-            <ThemeToggle labels={{ group: t.themeGroup, sky: t.themeSky, note: t.themeNote }} />
             <div role="group" aria-label={t.langGroup} className="seg">
               <Link href="/" hrefLang="ja" aria-current={lang === "ja" ? "true" : undefined}>日本語</Link>
               <Link href="/en/" hrefLang="en" aria-current={lang === "en" ? "true" : undefined}>EN</Link>
@@ -43,7 +41,7 @@ export function Site({ lang }: { lang: Lang }) {
         <div className="relative mx-auto flex max-w-[1120px] flex-wrap items-center gap-10 pt-6 md:gap-14">
           <FadeIn className="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
             <p className="role">{t.role}</p>
-            <h1 className="head text-[40px] leading-[1.2] font-bold md:text-[52px]">
+            <h1 className="text-[40px] leading-[1.2] font-bold md:text-[52px]">
               {t.hello}
               <br />
               <span className="hl">{t.name}</span>
@@ -53,7 +51,14 @@ export function Site({ lang }: { lang: Lang }) {
             ))}
             <div className="flex flex-wrap gap-2.5">
               {links.map((l) => (
-                <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="pill">{l.label} ↗</a>
+                <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="pill gap-2">
+                  {l.mono ? (
+                    <span aria-hidden className="mono-icon" style={{ "--icon": `url(${l.icon})` } as CSSProperties} />
+                  ) : (
+                    <Image src={l.icon} alt="" width={16} height={16} className="h-4 w-4" />
+                  )}
+                  {l.label}
+                </a>
               ))}
             </div>
           </FadeIn>
@@ -164,7 +169,7 @@ export function Site({ lang }: { lang: Lang }) {
           <div className="grid gap-7 md:grid-cols-3">
             {c.skills.map((g, i) => (
               <FadeIn key={g.label} className={`skill tone-${i}`}>
-                <h3 className="head text-lg font-semibold">{g.label}</h3>
+                <h3 className="text-lg font-bold">{g.label}</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {g.items.map((s) => <li key={s} className="chip chip-solid">{s}</li>)}
                 </ul>
@@ -175,7 +180,6 @@ export function Site({ lang }: { lang: Lang }) {
       </main>
 
       <section id="contact" className="contact scroll-mt-8 px-6">
-        <ContactWave />
         <div className="relative mx-auto flex max-w-[1000px] flex-wrap items-start gap-10">
           <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-3.5">
             <SectionTitle n="07">{t.contact}</SectionTitle>
