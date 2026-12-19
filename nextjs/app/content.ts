@@ -125,7 +125,7 @@ export const links = [
   { label: "GitHub", href: "https://github.com/Go-Morishita", icon: "/github-icon.svg", mono: true },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/go-morishita", icon: "/linkedin-icon.svg" },
   { label: "Zenn", href: "https://zenn.dev/go_morishita", icon: "/zenn-icon.svg" },
-  { label: "CV", href: "https://www.notion.so/your-cv-link", icon: "/file.svg", mono: true },
+  { label: "CV", href: "https://pinnate-pisces-726.notion.site/Go-Morishita-CV-43be9f70f5e581e0bbb4c69b98cc0904", icon: "/file.svg", mono: true },
 ];
 
 const ui = {
