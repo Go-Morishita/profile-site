@@ -117,7 +117,7 @@ const certifications: { title: string; issuer: string; date: YM; expires?: YM; l
 const skills: { label: T; items: string[] }[] = [
   { label: "AI / LLM", items: ["LangChain", "LangGraph", "RAG", "Agentic AI"] },
   { label: { ja: "アプリ開発", en: "Application Development" }, items: ["Next.js", "TypeScript", "Python", "Go"] },
-  { label: { ja: "クラウド・インフラ", en: "Cloud & Infrastructure" }, items: ["AWS", "Terraform", "Docker", "Kubernetes", "CI/CD", "Linux", "Data Center"] },
+  { label: { ja: "インフラストラクチャ", en: "Infrastructure" }, items: ["AWS", "Terraform", "Docker", "Kubernetes", "CI/CD", "Linux", "Data Center"] },
 ];
 
 // mono: 単色のアイコンは文字色で塗る(CSS の mask)。LinkedIn と Zenn はブランド色のまま表示する
@@ -135,8 +135,8 @@ const ui = {
     role: "フルスタックエンジニア · 東京 / リモート",
     hello: "こんにちは!", name: "森下 剛です!",
     intro: [
-      "クラウド(インフラ)を軸に、AI を活用した SaaS づくりを得意とするフルスタックエンジニアです。AWS 上のクラウドネイティブな設計と LLM を組み合わせ、RAG やエージェント型ワークフロー、小さなチームが速く動ける基盤を一貫して設計・開発しています。",
-      "現在は楽天でインフラエンジニアのインターンとして、データセンターのアーキテクチャと Linux に携わっています。将来は国境を越えてインパクトのあるプロダクトをつくりたいと考えています。",
+      "インフラストラクチャを軸に、AI を活用した SaaS づくりを得意とするフルスタックエンジニアです。AWS 上のクラウドネイティブな設計と LLM を組み合わせ、RAG やエージェント型ワークフロー、小さなチームが速く動ける基盤を一貫して設計・開発しています。",
+      "現在はナウアでプロダクトマネージャーのインターンとして、AWS 上で RAG を活用した AI SaaS の開発に携わっています。将来は国境を越えてインパクトのあるプロダクトをつくりたいと考えています。",
     ],
     experience: "経歴", projects: "プロジェクト", education: "学歴", awards: "受賞", certifications: "資格", skills: "スキル",
     contact: "お問い合わせ", contactLead: "お仕事のご相談やご質問など、お気軽にどうぞ。メールでお返事します。",
@@ -148,8 +148,8 @@ const ui = {
     role: "Full-stack engineer · Tokyo / Remote",
     hello: "Hello!", name: "I'm Go Morishita!",
     intro: [
-      "I'm a full-stack engineer with cloud (infrastructure) at the core, specialized in building AI-powered SaaS products. By combining LLMs with cloud-native architectures on AWS, I design and ship scalable services end-to-end — focusing on RAG, agentic workflows, and platforms that let small teams move fast.",
-      "Currently at Rakuten as an infrastructure engineer intern, working on data center architecture and Linux. Looking ahead, I aspire to work globally and build products that make an impact across borders.",
+      "I'm a full-stack engineer with infrastructure at the core, specialized in building AI-powered SaaS products. By combining LLMs with cloud-native architectures on AWS, I design and ship scalable services end-to-end — focusing on RAG, agentic workflows, and platforms that let small teams move fast.",
+      "Currently at Nauh as a product manager intern, building an AI-powered SaaS with RAG on AWS. Looking ahead, I aspire to work globally and build products that make an impact across borders.",
     ],
     experience: "Experience", projects: "Projects", education: "Education", awards: "Awards", certifications: "Certifications", skills: "Skills",
     contact: "Get in touch", contactLead: "Questions, ideas, or opportunities — feel free to reach out. I'll reply by email.",
