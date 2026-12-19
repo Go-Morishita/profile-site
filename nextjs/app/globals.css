@@ -176,12 +176,14 @@
     gap: 18px;
     padding-left: 60px;
   }
-  .timeline::before {
+  /* 線は項目ごとに「自分の丸の中心 → 次の丸の中心」まで引く。最初と最後の丸でぴったり止まる
+     (top = 丸の top 20px + 半径、bottom = -(項目の間隔 18px + 同じ値)) */
+  .tl-item:not(:last-child)::after {
     content: "";
     position: absolute;
-    left: 29px;
-    top: 14px;
-    bottom: 40px;
+    left: -31px;
+    top: 30px;
+    bottom: -48px;
     /* 点線は border ではなくグラデーションで描く(スマホのブラウザでも同じ濃さで出る) */
     width: 2.5px;
     background: linear-gradient(rgba(11, 37, 69, 0.55) 55%, transparent 0) 0 0 / 100% 11px;
@@ -200,6 +202,7 @@
     border: 2.5px solid var(--ink);
     border-radius: 52% 46% 55% 48%;
     background: #fff;
+    z-index: 1;
   }
   .tl-item[data-now]::before {
     background: var(--sky);
@@ -208,8 +211,10 @@
     .timeline {
       padding-left: 44px;
     }
-    .timeline::before {
-      left: 21px;
+    .tl-item:not(:last-child)::after {
+      left: -23px;
+      top: 28px;
+      bottom: -46px;
     }
     .tl-item::before {
       left: -30px;
