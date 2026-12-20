@@ -133,10 +133,10 @@ const ui = {
   ja: {
     navExperience: "経歴", navProjects: "プロジェクト", navContact: "お問い合わせ",
     langGroup: "言語",
-    role: "AI × インフラストラクチャ · 東京 / リモート",
+    role: "インフラストラクチャ × AI · 東京 / リモート",
     hello: "こんにちは!", name: "森下 剛です!",
     intro: [
-      "AI とインフラストラクチャの掛け合わせを軸に、AWS 上で AI SaaS を設計・開発しています。クラウドネイティブな基盤と LLM を組み合わせ、RAG やエージェント型ワークフロー、小さなチームが速く動ける開発基盤を一貫して手がけています。",
+      "インフラストラクチャと AI の掛け合わせを軸に、AWS 上で AI SaaS を設計・開発しています。クラウドネイティブな基盤と LLM を組み合わせ、RAG やエージェント型ワークフロー、小さなチームが速く動ける開発基盤を一貫して手がけています。",
       "現在はナウアで PM インターンとして、AWS 上で RAG を活用した AI SaaS の開発に携わっています。将来は、国境を越えてインパクトのあるプロダクトをつくりたいと考えています。",
     ],
     experience: "経歴", projects: "プロジェクト", education: "学歴", awards: "受賞", certifications: "資格", skills: "スキル",
@@ -146,10 +146,10 @@ const ui = {
   en: {
     navExperience: "Experience", navProjects: "Projects", navContact: "Contact",
     langGroup: "Language",
-    role: "AI × Infrastructure · Tokyo / Remote",
+    role: "Infrastructure × AI · Tokyo / Remote",
     hello: "Hello!", name: "I'm Go Morishita!",
     intro: [
-      "I work at the intersection of AI and infrastructure, designing and building AI-powered SaaS on AWS. By combining cloud-native architectures with LLMs, I build RAG systems, agentic workflows, and platforms that let small teams move fast — end to end.",
+      "I work at the intersection of infrastructure and AI, designing and building AI-powered SaaS on AWS. By combining cloud-native architectures with LLMs, I build RAG systems, agentic workflows, and platforms that let small teams move fast — end to end.",
       "Currently a PM intern at Nauh, building an AI-powered SaaS with RAG on AWS. Looking ahead, I aim to build products that make a global impact.",
     ],
     experience: "Experience", projects: "Projects", education: "Education", awards: "Awards", certifications: "Certifications", skills: "Skills",

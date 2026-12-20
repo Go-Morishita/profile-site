@@ -4,7 +4,7 @@ import { Site } from "../components/Site";
 export const metadata: Metadata = {
   title: "Go Morishita",
   description:
-    "Building AI-powered SaaS on AWS at the intersection of AI and infrastructure. Currently a PM intern at Nauh, working on a RAG-based AI SaaS.",
+    "Building AI-powered SaaS on AWS at the intersection of infrastructure and AI. Currently a PM intern at Nauh, working on a RAG-based AI SaaS.",
 };
 
 export default function HomeEn() {
