@@ -91,11 +91,10 @@
     position: relative;
     padding-bottom: 24px;
   }
-  .role {
-    align-self: flex-start;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--accent);
+  /* 打ち出しの Infrastructure に引く黄色のマーカー。名前の水色マーカーと同じく左から引く */
+  .marker {
+    background: linear-gradient(#ffd166, #ffd166) no-repeat 0 88% / 100% 36%;
+    animation: hl 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.2s backwards;
   }
   .hl {
     background-image: linear-gradient(var(--sky-light), var(--sky-light));
