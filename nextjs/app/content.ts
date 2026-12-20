@@ -9,19 +9,19 @@ const INTERN = { ja: "インターン", en: "Internship" };
 const experience: { role: string; org: T; type: T; from: YM; to?: YM; summary: T; skills: string[] }[] = [
   {
     role: "Product Manager", org: "Nauh, Inc.", type: INTERN, from: [2025, 12],
-    summary: { ja: "AWS 上で RAG を活用した AI SaaS の開発。", en: "Building an AI-powered SaaS with Retrieval-Augmented Generation on AWS." },
+    summary: { ja: "AWS 上で RAG を活用した AI SaaS の開発。", en: "Building an AI-powered SaaS with RAG on AWS." },
     skills: ["RAG", "AWS", "Next.js"],
   },
   {
     role: "Community Researcher", org: { ja: "東京大学 松尾・岩澤研究室", en: "Matsuo-Iwasawa Lab, The University of Tokyo" },
     type: { ja: "アプレンティスシップ", en: "Apprenticeship" }, from: [2026, 4], to: [2026, 12],
-    summary: { ja: "サーバー運用を支援するローカル LLM エージェントの Tool-use 学習。", en: "Tool-use training of local LLM agents for supporting server operations." },
+    summary: { ja: "サーバー運用を支援するローカル LLM エージェントの Tool-use 学習。", en: "Tool-use training for local LLM agents supporting server operations." },
     skills: ["AI Agents", "AWS"],
   },
   {
     // 業務内容は社外に出せないため、あえて抽象的に書いている
     role: "Data Specialist", org: { ja: "株式会社リクルート", en: "Recruit Co., Ltd." }, type: INTERN, from: [2026, 10], to: [2026, 11],
-    summary: { ja: "社内の生成 AI 活用を支える基盤づくりに携わる。", en: "Worked on platform development supporting the internal use of generative AI." },
+    summary: { ja: "社内の生成 AI 活用を支える基盤づくりに携わる。", en: "Contributed to an internal platform supporting generative AI adoption." },
     skills: ["LLM", "AWS"],
   },
   {
@@ -31,7 +31,7 @@ const experience: { role: string; org: T; type: T; from: YM; to?: YM; summary: T
   },
   {
     role: "Infrastructure Engineer", org: "VirtualTech Japan", type: INTERN, from: [2025, 9], to: [2026, 6],
-    summary: { ja: "Docker 学習教材のコンテナ配信と、Next.js による教材制作。", en: "Containerized delivery and authoring of Docker learning material with Next.js." },
+    summary: { ja: "Next.js による Docker 学習教材の制作と、コンテナでの配信。", en: "Authored Docker learning materials with Next.js and delivered them in containers." },
     skills: ["Docker", "Kubernetes"],
   },
   {
@@ -41,7 +41,7 @@ const experience: { role: string; org: T; type: T; from: YM; to?: YM; summary: T
   },
   {
     role: "Software Engineer", org: { ja: "株式会社コムスクエア", en: "Comsquare, Inc." }, type: INTERN, from: [2024, 10], to: [2026, 1],
-    summary: { ja: "基幹サービス刷新で、インフラの設計・構築・運用をリード。", en: "Led infrastructure design, implementation, and operations for a renewed core service." },
+    summary: { ja: "基幹サービス刷新におけるインフラの設計・構築・運用をリード。", en: "Led infrastructure design, implementation, and operations for a core service overhaul." },
     skills: ["AWS", "IaC", "Terraform"],
   },
   {
@@ -62,8 +62,8 @@ const projects: { title: T; meta: T; summary: T; link?: string }[] = [
     title: { ja: "機材予約管理システム", en: "Equipment Reservation System" },
     meta: { ja: "2024 · プロジェクトマネージャー", en: "2024 · Project Manager" },
     summary: {
-      ja: "PM として 3 人のチームを 7 ヶ月率い、青山学院大学放送研究部に機材の予約管理システムを導入。",
-      en: "Led a team of three as PM for seven months and delivered an equipment reservation system to the AGU Broadcasting Club.",
+      ja: "PM として 3 名のチームを 7 か月間率い、青山学院大学放送研究部に機材予約管理システムを導入。",
+      en: "Led a 3-person team as PM for 7 months, delivering an equipment reservation system for the AGU Broadcasting Club.",
     },
   },
   {
@@ -81,7 +81,7 @@ const education: { title: T; degree: T; from: YM; to: YM; detail: T }[] = [
   {
     title: { ja: "青山学院大学大学院 理工学研究科 理工学専攻 知能情報コース", en: "Aoyama Gakuin University, Graduate School of Science and Engineering" },
     degree: { ja: "修士(工学)取得予定", en: "Master of Engineering (expected)" }, from: [2026, 4], to: [2028, 3],
-    detail: { ja: "CG 研究室(Aoyama Graphics Group)で最適化とリアリスティックレンダリングを研究。", en: "CG Lab (Aoyama Graphics Group). Focus on optimization and realistic rendering." },
+    detail: { ja: "CG 研究室(Aoyama Graphics Group)で最適化とリアリスティックレンダリングを研究。", en: "CG Lab (Aoyama Graphics Group) — research on optimization and realistic rendering." },
   },
   {
     title: { ja: "青山学院大学 理工学部 情報テクノロジー学科", en: "Aoyama Gakuin University, College of Science and Engineering" },
@@ -99,7 +99,7 @@ const awards: { title: T; issuer: T; date: YM; detail: T }[] = [
   {
     title: { ja: "理工学研究科 特別給付奨学金", en: "Special Scholarship, Graduate School of Science and Engineering" }, date: [2025, 4],
     issuer: { ja: "青山学院大学大学院 理工学研究科", en: "Graduate School of Science and Engineering, Aoyama Gakuin University" },
-    detail: { ja: "成績優秀者として授業料を全額免除。", en: "Full tuition exemption granted to top-performing students." },
+    detail: { ja: "成績優秀者として授業料を全額免除。", en: "Full tuition waiver awarded for academic excellence." },
   },
 ];
 
@@ -133,11 +133,11 @@ const ui = {
   ja: {
     navExperience: "経歴", navProjects: "プロジェクト", navContact: "お問い合わせ",
     langGroup: "言語",
-    role: "フルスタックエンジニア · 東京 / リモート",
+    role: "インフラストラクチャ × AI · 東京 / リモート",
     hello: "こんにちは!", name: "森下 剛です!",
     intro: [
-      "インフラストラクチャを軸に、AI を活用した SaaS づくりを得意とするフルスタックエンジニアです。AWS 上のクラウドネイティブな設計と LLM を組み合わせ、RAG やエージェント型ワークフロー、小さなチームが速く動ける基盤を一貫して設計・開発しています。",
-      "現在はナウアでプロダクトマネージャーのインターンとして、AWS 上で RAG を活用した AI SaaS の開発に携わっています。将来は国境を越えてインパクトのあるプロダクトをつくりたいと考えています。",
+      "インフラストラクチャと AI の掛け合わせを軸に、AWS 上で AI SaaS を設計・開発しています。クラウドネイティブな基盤と LLM を組み合わせ、RAG やエージェント型ワークフロー、小さなチームが速く動ける開発基盤を一貫して手がけています。",
+      "現在はナウアで PM インターンとして、AWS 上で RAG を活用した AI SaaS の開発に携わっています。将来は、国境を越えてインパクトのあるプロダクトをつくりたいと考えています。",
     ],
     experience: "経歴", projects: "プロジェクト", education: "学歴", awards: "受賞", certifications: "資格", skills: "スキル",
     contact: "お問い合わせ", contactLead: "お仕事のご相談やご質問など、お気軽にどうぞ。メールでお返事します。",
@@ -146,11 +146,11 @@ const ui = {
   en: {
     navExperience: "Experience", navProjects: "Projects", navContact: "Contact",
     langGroup: "Language",
-    role: "Full-stack engineer · Tokyo / Remote",
+    role: "Infrastructure × AI · Tokyo / Remote",
     hello: "Hello!", name: "I'm Go Morishita!",
     intro: [
-      "I'm a full-stack engineer with infrastructure at the core, specialized in building AI-powered SaaS products. By combining LLMs with cloud-native architectures on AWS, I design and ship scalable services end-to-end — focusing on RAG, agentic workflows, and platforms that let small teams move fast.",
-      "Currently at Nauh as a product manager intern, building an AI-powered SaaS with RAG on AWS. Looking ahead, I aspire to work globally and build products that make an impact across borders.",
+      "I work at the intersection of infrastructure and AI, designing and building AI-powered SaaS on AWS. By combining cloud-native architectures with LLMs, I build RAG systems, agentic workflows, and platforms that let small teams move fast — end to end.",
+      "Currently a PM intern at Nauh, building an AI-powered SaaS with RAG on AWS. Looking ahead, I aim to build products that make a global impact.",
     ],
     experience: "Experience", projects: "Projects", education: "Education", awards: "Awards", certifications: "Certifications", skills: "Skills",
     contact: "Get in touch", contactLead: "Questions, ideas, or opportunities — feel free to reach out. I'll reply by email.",
