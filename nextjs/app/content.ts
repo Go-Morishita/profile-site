@@ -21,7 +21,7 @@ const experience: { role: string; org: T; type: T; from: YM; to?: YM; summary: T
   {
     // 業務内容は社外に出せないため、あえて抽象的に書いている
     role: "Data Specialist", org: { ja: "株式会社リクルート", en: "Recruit Co., Ltd." }, type: INTERN, from: [2026, 10], to: [2026, 11],
-    summary: { ja: "社内の生成 AI 活用を支える基盤づくりに携わる", en: "Contributed to an internal platform supporting generative AI adoption." },
+    summary: { ja: "社内の生成 AI 活用を支える基盤づくりに参画", en: "Contributed to an internal platform supporting generative AI adoption." },
     skills: ["LLM", "AWS"],
   },
   {
