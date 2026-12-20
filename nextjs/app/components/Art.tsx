@@ -68,3 +68,29 @@ export const CodeIcon = () => (
     <path d="M42 42l-10 9 10 9M78 42l10 9-10 9M64 38l-8 26" fill="none" stroke="#0B2545" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+// ヒーローの打ち出し「Infrastructure × AI」の両脇に置く落書き(サーバーとキラキラ)と、所在地のピン
+export const ServerDoodle = () => (
+  <svg viewBox="0 0 44 46" aria-hidden className="w-7 shrink-0 rotate-6 sm:w-10">
+    <rect x="7" y="7" width="32" height="15" rx="4" fill="#FFEDB3" />
+    <rect x="7" y="27" width="32" height="15" rx="4" fill="#FFEDB3" />
+    <rect x="4" y="4" width="32" height="15" rx="4" fill="none" stroke="#0B2545" strokeWidth="2.2" />
+    <rect x="4" y="24" width="32" height="15" rx="4" fill="none" stroke="#0B2545" strokeWidth="2.2" />
+    <circle cx="11" cy="11.5" r="1.8" fill="#0B2545" />
+    <circle cx="11" cy="31.5" r="1.8" fill="#0B2545" />
+    <path d="M18 11.5h11M18 31.5h11" stroke="#0B2545" strokeWidth="2.2" strokeLinecap="round" />
+  </svg>
+);
+
+export const Sparkle = () => (
+  <svg viewBox="0 0 34 34" aria-hidden className="w-6 shrink-0 -rotate-[8deg] sm:w-[34px]">
+    <path d="M17 3C18 12 22 16 31 17C22 18 18 22 17 31C16 22 12 18 3 17C12 16 16 12 17 3Z" fill="#B3E5FC" stroke="#0B2545" strokeWidth="2.2" strokeLinejoin="round" />
+  </svg>
+);
+
+export const Pin = () => (
+  <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4 shrink-0">
+    <path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="#B3E5FC" stroke="#0B2545" strokeWidth="2" strokeLinejoin="round" />
+    <circle cx="12" cy="10" r="2.3" fill="#fff" stroke="#0B2545" strokeWidth="1.8" />
+  </svg>
+);

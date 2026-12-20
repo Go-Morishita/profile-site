@@ -133,7 +133,7 @@ const ui = {
   ja: {
     navExperience: "経歴", navProjects: "プロジェクト", navContact: "お問い合わせ",
     langGroup: "言語",
-    role: "インフラストラクチャ × AI · 東京 / リモート",
+    location: "東京 / リモート",
     hello: "こんにちは!", name: "森下 剛です!",
     intro: [
       "インフラストラクチャと AI の掛け合わせを軸に、AWS 上で AI SaaS を設計・開発しています。クラウドネイティブな基盤と LLM を組み合わせ、RAG やエージェント型ワークフロー、小さなチームが速く動ける開発基盤を一貫して手がけています。",
@@ -146,7 +146,7 @@ const ui = {
   en: {
     navExperience: "Experience", navProjects: "Projects", navContact: "Contact",
     langGroup: "Language",
-    role: "Infrastructure × AI · Tokyo / Remote",
+    location: "Tokyo / Remote",
     hello: "Hello!", name: "I'm Go Morishita!",
     intro: [
       "I work at the intersection of infrastructure and AI, designing and building AI-powered SaaS on AWS. By combining cloud-native architectures with LLMs, I build RAG systems, agentic workflows, and platforms that let small teams move fast — end to end.",

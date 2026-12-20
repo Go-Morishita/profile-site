@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { getContent, links, type Lang } from "../content";
-import { AwardIcon, CertIcon, CodeIcon, LogoCloud, MailArt, Portrait } from "./Art";
+import { AwardIcon, CertIcon, CodeIcon, LogoCloud, MailArt, Pin, Portrait, ServerDoodle, Sparkle } from "./Art";
 import { ContactForm } from "./ContactForm";
 import { FadeIn } from "./FadeIn";
 
@@ -47,8 +47,21 @@ export function Site({ lang }: { lang: Lang }) {
 
         <div className="relative mx-auto flex max-w-[1120px] flex-wrap items-center gap-10 pt-6 md:gap-14">
           <FadeIn className="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
-            <p className="role">{t.role}</p>
-            <h1 className="text-[40px] leading-[1.2] font-bold md:text-[52px]">
+            <div className="mb-1 flex flex-col gap-2.5">
+              {/* 打ち出しは X のプロフィールと揃え、日英どちらのページでも英語の手書きで出す */}
+              <p className="hand flex items-center gap-2 text-[30px] leading-none font-bold whitespace-nowrap min-[360px]:text-[34px] sm:gap-3.5 sm:text-[48px] lg:text-[60px]">
+                <ServerDoodle />
+                <span className="marker">Infrastructure</span>
+                <span className="inline-block rotate-[8deg] text-[#c2410c]">×</span>
+                <span className="text-[var(--accent)]">AI</span>
+                <Sparkle />
+              </p>
+              <p className="flex items-center gap-1.5 pl-9 text-sm font-bold text-[var(--muted)] sm:pl-[54px]">
+                <Pin />
+                {t.location}
+              </p>
+            </div>
+            <h1 className="text-[40px] leading-[1.2] font-bold md:text-[48px]">
               {t.hello}
               <br />
               <span className="hl">{t.name}</span>
